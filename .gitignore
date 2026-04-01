@@ -3,6 +3,8 @@ dist/
 .DS_Store
 *.log
 .env
+.env.*
+!.env.example
 .vscode/
 *.tmp
 tmp/
@@ -10,13 +12,10 @@ build/
 coverage/
 .cache/
 
-# Generated files during runtime
+# Private local inputs, saved jobs and exports
+.resume-data/
+*.bundle
 ats_score.json
-resumes/compiled/*.json
+resumes/compiled/
 jobs/*/
 !jobs/.gitkeep
-
-# Lock files (optional - uncomment if needed)
-# package-lock.json
-# desktop-ui/package-lock.json
-# local-server/package-lock.json
