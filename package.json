@@ -1,14 +1,18 @@
 {
-  "name": "project-kill",
-  "version": "1.0.0",
-  "description": "Professional Resume Compiler Desktop Application",
+  "name": "red-resume",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Local resume compiler and job description matcher",
+  "engines": { "node": ">=22.14" },
   "scripts": {
-    "server": "cd local-server && node server.js",
-    "ui": "cd desktop-ui && npm run dev",
-    "dev": "npm run server & npm run ui",
-    "setup": "npm install && cd desktop-ui && npm install && cd ../local-server && npm install"
+    "server": "node local-server/server.js",
+    "ui": "npm --prefix desktop-ui run dev",
+    "dev": "node desktop-ui/dev.mjs",
+    "setup": "npm ci --prefix local-server && npm ci --prefix desktop-ui",
+    "build": "npm --prefix desktop-ui run build",
+    "start": "node local-server/server.js",
+    "test": "node --test test/*.test.js",
+    "import": "node scripts/import.js"
   },
-  "keywords": ["resume", "ats", "desktop", "react", "node"],
-  "author": "",
   "license": "MIT"
 }
