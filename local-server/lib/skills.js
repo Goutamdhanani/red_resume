@@ -1,0 +1,38 @@
+// One line per concept. Only equivalent names share a row.
+// List the preferred display name first, then common spellings separated by |.
+const vocabulary = [
+  // Languages
+  'JavaScript|JS|ECMAScript', 'TypeScript|TS', 'Java', 'Kotlin', 'Scala',
+];
+
+function normalize(value) {
+  return value.normalize('NFKC').replace(/[_\s‐‑–—-]+/gu, ' ').trim().toLowerCase();
+}
+
+const aliases = new Map();
+for (const row of vocabulary) {
+  const [name, ...variants] = row.split('|');
+  for (const word of [name, ...variants]) aliases.set(normalize(word), name);
+}
+
+// A single scan with longest alternatives first keeps React Native distinct
+// from React, and prevents Java matching JavaScript or SQL matching NoSQL.
+const patterns = [...aliases.keys()].sort((a, b) => b.length - a.length)
+  .map(word => word.replace(/[.*+?^$()|[\]\\]/g, '\\$&'));
+const matcher = new RegExp('(?<![\\p{L}\\p{N}])(?:' + patterns.join('|') + ')(?![\\p{L}\\p{N}])', 'gu');
+
+function detect(value) {
+  const found = new Set();
+  for (const hit of normalize(value).matchAll(matcher)) found.add(aliases.get(hit[0]));
+  // Treat capitalized Go as a skill only in technical contexts.
+  if (/\bGo\b(?=\s*(?:[,;:/)]|$|programming|developer|engineer))/.test(value)) found.add('Golang');
+  return [...found];
+}
+
+function skillName(value) {
+  const key = normalize(value);
+  if (value === 'Go') return 'Golang';
+  return aliases.get(key) || value.trim().replace(/_/g, ' ');
+}
+
+module.exports = { detect, skillName, normalize };
