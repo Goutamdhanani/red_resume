@@ -3,6 +3,7 @@
 const vocabulary = [
   // Languages
   'JavaScript|JS|ECMAScript', 'TypeScript|TS', 'Java', 'Kotlin', 'Scala',
+  'Python|Python3', 'Ruby', 'PHP', 'Perl', 'Lua', 'Rust', 'Golang|Go language',
 ];
 
 function normalize(value) {
