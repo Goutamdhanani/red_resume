@@ -26,3 +26,13 @@ function jobId(value) {
     'Use a job ID of 1–64 letters, digits, underscores or hyphens, starting with a letter or digit. Avoid reserved device names.');
   return value.toLowerCase();
 }
+
+function parseJson(raw, label) {
+  try {
+    return JSON.parse(raw.replace(/^\uFEFF/, ''));
+  } catch {
+    throw new InputError(label + ' must be valid JSON.');
+  }
+}
+
+module.exports = { InputError, check, jobId, parseJson, record, text };
