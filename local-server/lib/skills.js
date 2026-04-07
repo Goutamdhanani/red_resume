@@ -6,6 +6,7 @@ const vocabulary = [
   'Python|Python3', 'Ruby', 'PHP', 'Perl', 'Lua', 'Rust', 'Golang|Go language',
   'C++|CPP', 'C#|C Sharp', '.NET|Dotnet', 'F#|F Sharp',
   'Swift', 'Objective-C', 'Dart', 'MATLAB', 'R programming',
+  'HTML|HTML5', 'CSS|CSS3', 'Sass|SCSS', 'WebAssembly|WASM',
 ];
 
 function normalize(value) {
