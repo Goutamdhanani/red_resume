@@ -5,6 +5,7 @@ const vocabulary = [
   'JavaScript|JS|ECMAScript', 'TypeScript|TS', 'Java', 'Kotlin', 'Scala',
   'Python|Python3', 'Ruby', 'PHP', 'Perl', 'Lua', 'Rust', 'Golang|Go language',
   'C++|CPP', 'C#|C Sharp', '.NET|Dotnet', 'F#|F Sharp',
+  'Swift', 'Objective-C', 'Dart', 'MATLAB', 'R programming',
 ];
 
 function normalize(value) {
