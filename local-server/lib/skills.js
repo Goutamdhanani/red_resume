@@ -7,6 +7,8 @@ const vocabulary = [
   'C++|CPP', 'C#|C Sharp', '.NET|Dotnet', 'F#|F Sharp',
   'Swift', 'Objective-C', 'Dart', 'MATLAB', 'R programming',
   'HTML|HTML5', 'CSS|CSS3', 'Sass|SCSS', 'WebAssembly|WASM',
+  // Web and mobile
+  'React|React.js|ReactJS', 'React Native', 'Next.js|NextJS', 'Redux|Redux Toolkit',
 ];
 
 function normalize(value) {
