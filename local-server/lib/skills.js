@@ -10,6 +10,7 @@ const vocabulary = [
   // Web and mobile
   'React|React.js|ReactJS', 'React Native', 'Next.js|NextJS', 'Redux|Redux Toolkit',
   'Vue.js|Vue|VueJS', 'Nuxt.js|Nuxt|NuxtJS', 'Angular', 'Svelte', 'SvelteKit',
+  'Tailwind CSS|TailwindCSS|Tailwind', 'Bootstrap', 'Material UI|MUI', 'Storybook',
 ];
 
 function normalize(value) {
