@@ -9,6 +9,7 @@ const vocabulary = [
   'HTML|HTML5', 'CSS|CSS3', 'Sass|SCSS', 'WebAssembly|WASM',
   // Web and mobile
   'React|React.js|ReactJS', 'React Native', 'Next.js|NextJS', 'Redux|Redux Toolkit',
+  'Vue.js|Vue|VueJS', 'Nuxt.js|Nuxt|NuxtJS', 'Angular', 'Svelte', 'SvelteKit',
 ];
 
 function normalize(value) {
