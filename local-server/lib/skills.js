@@ -12,6 +12,7 @@ const vocabulary = [
   'Vue.js|Vue|VueJS', 'Nuxt.js|Nuxt|NuxtJS', 'Angular', 'Svelte', 'SvelteKit',
   'Tailwind CSS|TailwindCSS|Tailwind', 'Bootstrap', 'Material UI|MUI', 'Storybook',
   'Node.js|NodeJS', 'Express.js|ExpressJS|Express', 'NestJS|Nest.js', 'Deno',
+  'Django', 'Flask', 'FastAPI|Fast API', 'Spring Boot', 'Laravel', 'Ruby on Rails|Rails',
 ];
 
 function normalize(value) {
