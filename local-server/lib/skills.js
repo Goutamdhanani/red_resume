@@ -15,6 +15,7 @@ const vocabulary = [
   'Django', 'Flask', 'FastAPI|Fast API', 'Spring Boot', 'Laravel', 'Ruby on Rails|Rails',
   'ASP.NET|ASP.NET Core', 'GraphQL', 'gRPC', 'OpenAPI|Swagger', 'WebSockets|WebSocket',
   'REST|RESTful', 'API|APIs', 'Microservices|Microservice', 'Distributed systems',
+  'Android', 'iOS', 'Flutter', 'SwiftUI', 'Expo', 'Electron',
 ];
 
 function normalize(value) {
