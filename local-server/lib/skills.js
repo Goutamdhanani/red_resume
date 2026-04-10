@@ -14,6 +14,7 @@ const vocabulary = [
   'Node.js|NodeJS', 'Express.js|ExpressJS|Express', 'NestJS|Nest.js', 'Deno',
   'Django', 'Flask', 'FastAPI|Fast API', 'Spring Boot', 'Laravel', 'Ruby on Rails|Rails',
   'ASP.NET|ASP.NET Core', 'GraphQL', 'gRPC', 'OpenAPI|Swagger', 'WebSockets|WebSocket',
+  'REST|RESTful', 'API|APIs', 'Microservices|Microservice', 'Distributed systems',
 ];
 
 function normalize(value) {
