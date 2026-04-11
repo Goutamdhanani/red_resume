@@ -16,6 +16,7 @@ const vocabulary = [
   'ASP.NET|ASP.NET Core', 'GraphQL', 'gRPC', 'OpenAPI|Swagger', 'WebSockets|WebSocket',
   'REST|RESTful', 'API|APIs', 'Microservices|Microservice', 'Distributed systems',
   'Android', 'iOS', 'Flutter', 'SwiftUI', 'Expo', 'Electron',
+  'Vite', 'Webpack', 'Babel', 'npm', 'pnpm', 'Yarn',
 ];
 
 function normalize(value) {
