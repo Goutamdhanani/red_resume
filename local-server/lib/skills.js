@@ -17,6 +17,8 @@ const vocabulary = [
   'REST|RESTful', 'API|APIs', 'Microservices|Microservice', 'Distributed systems',
   'Android', 'iOS', 'Flutter', 'SwiftUI', 'Expo', 'Electron',
   'Vite', 'Webpack', 'Babel', 'npm', 'pnpm', 'Yarn',
+  // Data stores and analytics
+  'SQL', 'NoSQL', 'PostgreSQL|Postgres', 'MySQL', 'SQLite', 'MariaDB', 'SQL Server|MSSQL',
 ];
 
 function normalize(value) {
