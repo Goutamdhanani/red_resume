@@ -24,6 +24,7 @@ const vocabulary = [
   'Kafka|Apache Kafka', 'RabbitMQ', 'Job queues|Job queue', 'Async processing|Asynchronous processing',
   'Spark|Apache Spark', 'PySpark', 'Hadoop', 'Airflow|Apache Airflow', 'dbt', 'ETL', 'ELT',
   'Snowflake', 'BigQuery', 'Databricks', 'Redshift', 'Data modeling|Data modelling',
+  'Power BI|PowerBI', 'Tableau', 'Looker', 'Excel|MS Excel|Microsoft Excel', 'Google Sheets',
 ];
 
 function normalize(value) {
