@@ -19,6 +19,7 @@ const vocabulary = [
   'Vite', 'Webpack', 'Babel', 'npm', 'pnpm', 'Yarn',
   // Data stores and analytics
   'SQL', 'NoSQL', 'PostgreSQL|Postgres', 'MySQL', 'SQLite', 'MariaDB', 'SQL Server|MSSQL',
+  'Oracle Database|Oracle DB', 'MongoDB|Mongo DB', 'Redis', 'Cassandra', 'DynamoDB',
 ];
 
 function normalize(value) {
