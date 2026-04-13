@@ -21,6 +21,7 @@ const vocabulary = [
   'SQL', 'NoSQL', 'PostgreSQL|Postgres', 'MySQL', 'SQLite', 'MariaDB', 'SQL Server|MSSQL',
   'Oracle Database|Oracle DB', 'MongoDB|Mongo DB', 'Redis', 'Cassandra', 'DynamoDB',
   'Elasticsearch|Elastic Search', 'OpenSearch', 'Neo4j', 'Firebase', 'Supabase',
+  'Kafka|Apache Kafka', 'RabbitMQ', 'Job queues|Job queue', 'Async processing|Asynchronous processing',
 ];
 
 function normalize(value) {
