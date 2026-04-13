@@ -23,6 +23,7 @@ const vocabulary = [
   'Elasticsearch|Elastic Search', 'OpenSearch', 'Neo4j', 'Firebase', 'Supabase',
   'Kafka|Apache Kafka', 'RabbitMQ', 'Job queues|Job queue', 'Async processing|Asynchronous processing',
   'Spark|Apache Spark', 'PySpark', 'Hadoop', 'Airflow|Apache Airflow', 'dbt', 'ETL', 'ELT',
+  'Snowflake', 'BigQuery', 'Databricks', 'Redshift', 'Data modeling|Data modelling',
 ];
 
 function normalize(value) {
