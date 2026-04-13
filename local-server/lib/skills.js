@@ -20,6 +20,7 @@ const vocabulary = [
   // Data stores and analytics
   'SQL', 'NoSQL', 'PostgreSQL|Postgres', 'MySQL', 'SQLite', 'MariaDB', 'SQL Server|MSSQL',
   'Oracle Database|Oracle DB', 'MongoDB|Mongo DB', 'Redis', 'Cassandra', 'DynamoDB',
+  'Elasticsearch|Elastic Search', 'OpenSearch', 'Neo4j', 'Firebase', 'Supabase',
 ];
 
 function normalize(value) {
