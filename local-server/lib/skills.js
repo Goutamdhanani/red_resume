@@ -27,6 +27,7 @@ const vocabulary = [
   'Power BI|PowerBI', 'Tableau', 'Looker', 'Excel|MS Excel|Microsoft Excel', 'Google Sheets',
   // Cloud, platform and operations
   'AWS|Amazon Web Services', 'Azure|Microsoft Azure', 'GCP|Google Cloud|Google Cloud Platform',
+  'EC2', 'S3', 'IAM|Identity and Access Management', 'AWS Lambda', 'CloudFormation', 'CloudWatch',
 ];
 
 function normalize(value) {
