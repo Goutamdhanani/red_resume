@@ -25,6 +25,8 @@ const vocabulary = [
   'Spark|Apache Spark', 'PySpark', 'Hadoop', 'Airflow|Apache Airflow', 'dbt', 'ETL', 'ELT',
   'Snowflake', 'BigQuery', 'Databricks', 'Redshift', 'Data modeling|Data modelling',
   'Power BI|PowerBI', 'Tableau', 'Looker', 'Excel|MS Excel|Microsoft Excel', 'Google Sheets',
+  // Cloud, platform and operations
+  'AWS|Amazon Web Services', 'Azure|Microsoft Azure', 'GCP|Google Cloud|Google Cloud Platform',
 ];
 
 function normalize(value) {
