@@ -28,6 +28,7 @@ const vocabulary = [
   // Cloud, platform and operations
   'AWS|Amazon Web Services', 'Azure|Microsoft Azure', 'GCP|Google Cloud|Google Cloud Platform',
   'EC2', 'S3', 'IAM|Identity and Access Management', 'AWS Lambda', 'CloudFormation', 'CloudWatch',
+  'AKS|Azure Kubernetes Service', 'EKS|Elastic Kubernetes Service', 'GKE|Google Kubernetes Engine',
 ];
 
 function normalize(value) {
