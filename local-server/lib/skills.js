@@ -32,6 +32,7 @@ const vocabulary = [
   'Azure Monitor', 'Key Vault', 'Log Analytics', 'Virtual networks|VNets|VNet',
   'Docker', 'Docker Compose', 'Kubernetes|K8s', 'K3s', 'Helm', 'OpenShift', 'Podman',
   'HPA|Horizontal Pod Autoscaler', 'Ingress', 'ConfigMaps|ConfigMap', 'Kubernetes Secrets',
+  'Terraform', 'Ansible', 'Pulumi', 'Infrastructure as Code|IaC', 'Packer', 'Vagrant',
 ];
 
 function normalize(value) {
