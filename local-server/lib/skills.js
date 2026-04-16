@@ -31,6 +31,7 @@ const vocabulary = [
   'AKS|Azure Kubernetes Service', 'EKS|Elastic Kubernetes Service', 'GKE|Google Kubernetes Engine',
   'Azure Monitor', 'Key Vault', 'Log Analytics', 'Virtual networks|VNets|VNet',
   'Docker', 'Docker Compose', 'Kubernetes|K8s', 'K3s', 'Helm', 'OpenShift', 'Podman',
+  'HPA|Horizontal Pod Autoscaler', 'Ingress', 'ConfigMaps|ConfigMap', 'Kubernetes Secrets',
 ];
 
 function normalize(value) {
