@@ -29,6 +29,7 @@ const vocabulary = [
   'AWS|Amazon Web Services', 'Azure|Microsoft Azure', 'GCP|Google Cloud|Google Cloud Platform',
   'EC2', 'S3', 'IAM|Identity and Access Management', 'AWS Lambda', 'CloudFormation', 'CloudWatch',
   'AKS|Azure Kubernetes Service', 'EKS|Elastic Kubernetes Service', 'GKE|Google Kubernetes Engine',
+  'Azure Monitor', 'Key Vault', 'Log Analytics', 'Virtual networks|VNets|VNet',
 ];
 
 function normalize(value) {
