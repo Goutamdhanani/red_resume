@@ -33,6 +33,7 @@ const vocabulary = [
   'Docker', 'Docker Compose', 'Kubernetes|K8s', 'K3s', 'Helm', 'OpenShift', 'Podman',
   'HPA|Horizontal Pod Autoscaler', 'Ingress', 'ConfigMaps|ConfigMap', 'Kubernetes Secrets',
   'Terraform', 'Ansible', 'Pulumi', 'Infrastructure as Code|IaC', 'Packer', 'Vagrant',
+  'Git', 'GitHub', 'GitLab', 'Bitbucket', 'Subversion|SVN',
 ];
 
 function normalize(value) {
