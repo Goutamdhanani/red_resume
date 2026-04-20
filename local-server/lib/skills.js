@@ -37,6 +37,7 @@ const vocabulary = [
   'CI/CD|CI CD|CICD|Continuous Integration and Continuous Delivery|Continuous Integration and Continuous Deployment',
   'GitHub Actions', 'GitLab CI', 'Azure DevOps', 'Jenkins', 'CircleCI', 'Argo CD|ArgoCD', 'GitOps',
   'Prometheus', 'Grafana', 'Datadog', 'Splunk', 'OpenTelemetry|OTel', 'Observability', 'Logging',
+  'Linux', 'Unix', 'Bash', 'Shell scripting', 'PowerShell', 'Windows Server', 'Ubuntu',
 ];
 
 function normalize(value) {
