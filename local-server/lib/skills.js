@@ -35,6 +35,7 @@ const vocabulary = [
   'Terraform', 'Ansible', 'Pulumi', 'Infrastructure as Code|IaC', 'Packer', 'Vagrant',
   'Git', 'GitHub', 'GitLab', 'Bitbucket', 'Subversion|SVN',
   'CI/CD|CI CD|CICD|Continuous Integration and Continuous Delivery|Continuous Integration and Continuous Deployment',
+  'GitHub Actions', 'GitLab CI', 'Azure DevOps', 'Jenkins', 'CircleCI', 'Argo CD|ArgoCD', 'GitOps',
 ];
 
 function normalize(value) {
