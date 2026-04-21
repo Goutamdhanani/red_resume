@@ -38,6 +38,7 @@ const vocabulary = [
   'GitHub Actions', 'GitLab CI', 'Azure DevOps', 'Jenkins', 'CircleCI', 'Argo CD|ArgoCD', 'GitOps',
   'Prometheus', 'Grafana', 'Datadog', 'Splunk', 'OpenTelemetry|OTel', 'Observability', 'Logging',
   'Linux', 'Unix', 'Bash', 'Shell scripting', 'PowerShell', 'Windows Server', 'Ubuntu',
+  'Nginx', 'Traefik', 'Load balancing|Load balancers', 'DNS', 'TCP/IP', 'Networking',
 ];
 
 function normalize(value) {
