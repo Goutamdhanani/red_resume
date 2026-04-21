@@ -42,6 +42,7 @@ const vocabulary = [
   'DevSecOps', 'Trivy', 'OWASP', 'OAuth|OAuth2|OAuth 2.0', 'JWT|JSON Web Tokens', 'SSO|Single Sign-On',
   // Quality, delivery and design
   'Testing', 'Unit testing|Unit tests', 'Integration testing|Integration tests', 'TDD|Test-driven development',
+  'Jest', 'Vitest', 'Playwright', 'Cypress', 'Selenium', 'JUnit', 'Pytest', 'Postman',
 ];
 
 function normalize(value) {
