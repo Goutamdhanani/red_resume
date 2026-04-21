@@ -39,6 +39,7 @@ const vocabulary = [
   'Prometheus', 'Grafana', 'Datadog', 'Splunk', 'OpenTelemetry|OTel', 'Observability', 'Logging',
   'Linux', 'Unix', 'Bash', 'Shell scripting', 'PowerShell', 'Windows Server', 'Ubuntu',
   'Nginx', 'Traefik', 'Load balancing|Load balancers', 'DNS', 'TCP/IP', 'Networking',
+  'DevSecOps', 'Trivy', 'OWASP', 'OAuth|OAuth2|OAuth 2.0', 'JWT|JSON Web Tokens', 'SSO|Single Sign-On',
 ];
 
 function normalize(value) {
