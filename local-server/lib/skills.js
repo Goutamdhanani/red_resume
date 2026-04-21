@@ -43,6 +43,7 @@ const vocabulary = [
   // Quality, delivery and design
   'Testing', 'Unit testing|Unit tests', 'Integration testing|Integration tests', 'TDD|Test-driven development',
   'Jest', 'Vitest', 'Playwright', 'Cypress', 'Selenium', 'JUnit', 'Pytest', 'Postman',
+  'Agile', 'Scrum', 'Kanban', 'Jira', 'Confluence', 'Project management', 'Product management',
 ];
 
 function normalize(value) {
