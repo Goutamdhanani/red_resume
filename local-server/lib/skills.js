@@ -46,6 +46,8 @@ const vocabulary = [
   'Agile', 'Scrum', 'Kanban', 'Jira', 'Confluence', 'Project management', 'Product management',
   'Figma', 'Sketch', 'Photoshop', 'Illustrator', 'InDesign', 'After Effects', 'Premiere Pro',
   'UX|User experience', 'UI|User interface', 'Accessibility|A11y', 'WCAG', 'Design systems', 'Prototyping',
+  // Machine learning
+  'Machine learning|ML', 'Deep learning', 'Artificial intelligence|AI', 'Generative AI|GenAI',
 ];
 
 function normalize(value) {
