@@ -45,6 +45,7 @@ const vocabulary = [
   'Jest', 'Vitest', 'Playwright', 'Cypress', 'Selenium', 'JUnit', 'Pytest', 'Postman',
   'Agile', 'Scrum', 'Kanban', 'Jira', 'Confluence', 'Project management', 'Product management',
   'Figma', 'Sketch', 'Photoshop', 'Illustrator', 'InDesign', 'After Effects', 'Premiere Pro',
+  'UX|User experience', 'UI|User interface', 'Accessibility|A11y', 'WCAG', 'Design systems', 'Prototyping',
 ];
 
 function normalize(value) {
