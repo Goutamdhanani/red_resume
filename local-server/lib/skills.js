@@ -49,6 +49,7 @@ const vocabulary = [
   // Machine learning
   'Machine learning|ML', 'Deep learning', 'Artificial intelligence|AI', 'Generative AI|GenAI',
   'LLM|LLMs|Large language models|Large language model', 'NLP|Natural language processing',
+  'Computer vision', 'PyTorch', 'TensorFlow', 'Keras', 'Scikit-learn|sklearn', 'Pandas', 'NumPy',
 ];
 
 function normalize(value) {
