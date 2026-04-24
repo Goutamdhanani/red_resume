@@ -48,6 +48,7 @@ const vocabulary = [
   'UX|User experience', 'UI|User interface', 'Accessibility|A11y', 'WCAG', 'Design systems', 'Prototyping',
   // Machine learning
   'Machine learning|ML', 'Deep learning', 'Artificial intelligence|AI', 'Generative AI|GenAI',
+  'LLM|LLMs|Large language models|Large language model', 'NLP|Natural language processing',
 ];
 
 function normalize(value) {
