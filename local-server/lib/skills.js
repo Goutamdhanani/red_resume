@@ -52,6 +52,7 @@ const vocabulary = [
   'Computer vision', 'PyTorch', 'TensorFlow', 'Keras', 'Scikit-learn|sklearn', 'Pandas', 'NumPy',
   // Business
   'Salesforce', 'HubSpot', 'CRM|Customer relationship management', 'SAP', 'ERP',
+  'SEO|Search engine optimization', 'SEM|Search engine marketing', 'Google Analytics|GA4',
 ];
 
 function normalize(value) {
