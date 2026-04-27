@@ -54,6 +54,7 @@ const vocabulary = [
   'Salesforce', 'HubSpot', 'CRM|Customer relationship management', 'SAP', 'ERP',
   'SEO|Search engine optimization', 'SEM|Search engine marketing', 'Google Analytics|GA4',
   'Google Ads', 'Content marketing', 'Email marketing', 'Copywriting', 'WordPress', 'Shopify',
+  'Financial modeling|Financial modelling', 'Bookkeeping', 'QuickBooks', 'Budgeting', 'Forecasting',
 ];
 
 function normalize(value) {
