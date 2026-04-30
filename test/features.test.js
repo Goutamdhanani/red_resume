@@ -7,3 +7,7 @@ test('reject a missing posting', () => {
   assert.throws(() => extract(), /required/);
   assert.throws(() => extract('    '), /required/);
 });
+
+test('ignore lists with only bullet markers', () => {
+  assert.throws(() => extract('•  \n *  \n -'), /required/);
+});
