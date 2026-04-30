@@ -11,3 +11,7 @@ test('reject a missing posting', () => {
 test('ignore lists with only bullet markers', () => {
   assert.throws(() => extract('•  \n *  \n -'), /required/);
 });
+
+test('limit posting size before extraction', () => {
+  assert.throws(() => extract('a'.repeat(100001)), /exceeds/);
+});
