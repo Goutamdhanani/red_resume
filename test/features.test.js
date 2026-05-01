@@ -19,3 +19,7 @@ test('limit posting size before extraction', () => {
 test('normalize Windows lines, tabs and list markers', () => {
   assert.equal(clean('  Role\r\n •  SQL\tand   Git\r\n* Python'), 'Role\nSQL and Git\nPython');
 });
+
+test('collapse empty lines without joining words', () => {
+  assert.equal(clean('API\n\n\n\nSQL'), 'API\n\nSQL');
+});
