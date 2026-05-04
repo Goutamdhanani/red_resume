@@ -39,3 +39,9 @@ test('avoid inventing employer or job title', () => {
   assert.equal(job.job_title, '');
   assert.equal(job.company, '');
 });
+
+test('carry a preferred heading across bullet points', () => {
+  const job = extract('Preferred skills:\n- Docker\n- K8s\nRequired:\nTypeScript');
+  assert.deepEqual(job.optional_skills, ['Docker', 'Kubernetes']);
+  assert.deepEqual(job.required_skills, ['TypeScript']);
+});
