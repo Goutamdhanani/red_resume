@@ -29,3 +29,7 @@ test('read an explicit position and company', () => {
   assert.equal(job.job_title, 'Sales lead');
   assert.equal(job.company, 'North & Co');
 });
+
+test('recognize a short title without its label', () => {
+  assert.equal(extract('Senior analyst\nSQL experience').job_title, 'Senior analyst');
+});
