@@ -33,3 +33,9 @@ test('read an explicit position and company', () => {
 test('recognize a short title without its label', () => {
   assert.equal(extract('Senior analyst\nSQL experience').job_title, 'Senior analyst');
 });
+
+test('avoid inventing employer or job title', () => {
+  const job = extract('We use modern tools');
+  assert.equal(job.job_title, '');
+  assert.equal(job.company, '');
+});
