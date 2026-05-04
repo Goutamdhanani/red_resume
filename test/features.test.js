@@ -23,3 +23,9 @@ test('normalize Windows lines, tabs and list markers', () => {
 test('collapse empty lines without joining words', () => {
   assert.equal(clean('API\n\n\n\nSQL'), 'API\n\nSQL');
 });
+
+test('read an explicit position and company', () => {
+  const job = extract('Position: Sales lead\nCompany: North & Co\nSalesforce');
+  assert.equal(job.job_title, 'Sales lead');
+  assert.equal(job.company, 'North & Co');
+});
