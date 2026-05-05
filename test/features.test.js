@@ -45,3 +45,9 @@ test('carry a preferred heading across bullet points', () => {
   assert.deepEqual(job.optional_skills, ['Docker', 'Kubernetes']);
   assert.deepEqual(job.required_skills, ['TypeScript']);
 });
+
+test('recognize a trailing preference in the same sentence', () => {
+  const job = extract('React required. Docker is a plus.');
+  assert.deepEqual(job.required_skills, ['React']);
+  assert.deepEqual(job.optional_skills, ['Docker']);
+});
