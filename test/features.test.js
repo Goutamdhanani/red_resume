@@ -57,3 +57,9 @@ test('separate inline qualifications at semicolons', () => {
   assert.deepEqual(job.optional_skills, ['Python']);
   assert.deepEqual(job.required_skills, ['SQL']);
 });
+
+test('rank a skill marked both required and preferred as required', () => {
+  const job = extract('Optional: k8s\nRequired: Kubernetes');
+  assert.deepEqual(job.optional_skills, []);
+  assert.deepEqual(job.required_skills, ['Kubernetes']);
+});
