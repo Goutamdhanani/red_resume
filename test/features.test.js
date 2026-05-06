@@ -51,3 +51,9 @@ test('recognize a trailing preference in the same sentence', () => {
   assert.deepEqual(job.required_skills, ['React']);
   assert.deepEqual(job.optional_skills, ['Docker']);
 });
+
+test('separate inline qualifications at semicolons', () => {
+  const job = extract('Must-have: SQL; Nice-to-have: Python');
+  assert.deepEqual(job.optional_skills, ['Python']);
+  assert.deepEqual(job.required_skills, ['SQL']);
+});
