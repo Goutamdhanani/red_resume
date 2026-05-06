@@ -63,3 +63,7 @@ test('rank a skill marked both required and preferred as required', () => {
   assert.deepEqual(job.optional_skills, []);
   assert.deepEqual(job.required_skills, ['Kubernetes']);
 });
+
+test('count repeated terms only once', () => {
+  assert.deepEqual(extract('JS, javascript, JavaScript, js').skills, ['JavaScript']);
+});
