@@ -67,3 +67,7 @@ test('rank a skill marked both required and preferred as required', () => {
 test('count repeated terms only once', () => {
   assert.deepEqual(extract('JS, javascript, JavaScript, js').skills, ['JavaScript']);
 });
+
+test('keep core skills before preferences', () => {
+  assert.deepEqual(extract('Bonus: PostgreSQL\nRequired: Java').skills, ['Java', 'PostgreSQL']);
+});
