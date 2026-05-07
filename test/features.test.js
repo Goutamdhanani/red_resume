@@ -79,3 +79,8 @@ test('bound the number of example clauses', () => {
 test('return no skills for an unknown trade', () => {
   assert.deepEqual(extract('Pottery and wheel throwing').skills, []);
 });
+
+test('distinguish JavaScript from Java', () => {
+  assert.deepEqual(detect('JavaScript'), ['JavaScript']);
+  assert.deepEqual(detect('Java, JS'), ['Java', 'JavaScript']);
+});
