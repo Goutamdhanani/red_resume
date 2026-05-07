@@ -71,3 +71,7 @@ test('count repeated terms only once', () => {
 test('keep core skills before preferences', () => {
   assert.deepEqual(extract('Bonus: PostgreSQL\nRequired: Java').skills, ['Java', 'PostgreSQL']);
 });
+
+test('bound the number of example clauses', () => {
+  assert.equal(extract('Java\n'.repeat(100)).requirements.length, 20);
+});
