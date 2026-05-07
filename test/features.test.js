@@ -84,3 +84,7 @@ test('distinguish JavaScript from Java', () => {
   assert.deepEqual(detect('JavaScript'), ['JavaScript']);
   assert.deepEqual(detect('Java, JS'), ['Java', 'JavaScript']);
 });
+
+test('avoid substring matches within database names', () => {
+  assert.deepEqual(detect('PostgreSQL, MySQL, NoSQL'), ['PostgreSQL', 'MySQL', 'NoSQL']);
+});
