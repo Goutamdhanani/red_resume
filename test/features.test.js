@@ -75,3 +75,7 @@ test('keep core skills before preferences', () => {
 test('bound the number of example clauses', () => {
   assert.equal(extract('Java\n'.repeat(100)).requirements.length, 20);
 });
+
+test('return no skills for an unknown trade', () => {
+  assert.deepEqual(extract('Pottery and wheel throwing').skills, []);
+});
