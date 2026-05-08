@@ -88,3 +88,7 @@ test('distinguish JavaScript from Java', () => {
 test('avoid substring matches within database names', () => {
   assert.deepEqual(detect('PostgreSQL, MySQL, NoSQL'), ['PostgreSQL', 'MySQL', 'NoSQL']);
 });
+
+test('respect Unicode word boundaries', () => {
+  assert.deepEqual(detect('ñJava QuerySQL javascripted'), []);
+});
