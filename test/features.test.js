@@ -92,3 +92,8 @@ test('avoid substring matches within database names', () => {
 test('respect Unicode word boundaries', () => {
   assert.deepEqual(detect('ñJava QuerySQL javascripted'), []);
 });
+
+test('normalize nonbreaking hyphens and full-width characters', () => {
+  assert.equal(normalize(' ＣＩ‑ＣＤ  '), 'ci cd');
+  assert.deepEqual(detect('ＦａｓｔＡＰＩ'), ['FastAPI']);
+});
