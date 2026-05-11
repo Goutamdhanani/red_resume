@@ -105,3 +105,7 @@ test('preserve plus and sharp signs in language names', () => {
 test('distinguish native mobile and web React', () => {
   assert.deepEqual(detect('React Native, react.js'), ['React Native', 'React']);
 });
+
+test('preserve dot-prefixed runtimes', () => {
+  assert.deepEqual(detect('ASP.NET and .NET.'), ['ASP.NET', '.NET']);
+});
