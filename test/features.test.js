@@ -97,3 +97,7 @@ test('normalize nonbreaking hyphens and full-width characters', () => {
   assert.equal(normalize(' ＣＩ‑ＣＤ  '), 'ci cd');
   assert.deepEqual(detect('ＦａｓｔＡＰＩ'), ['FastAPI']);
 });
+
+test('preserve plus and sharp signs in language names', () => {
+  assert.deepEqual(detect('C++, C# and F#'), ['C++', 'C#', 'F#']);
+});
