@@ -109,3 +109,8 @@ test('distinguish native mobile and web React', () => {
 test('preserve dot-prefixed runtimes', () => {
   assert.deepEqual(detect('ASP.NET and .NET.'), ['ASP.NET', '.NET']);
 });
+
+test('avoid inferring Go from common prose', () => {
+  assert.deepEqual(detect('Go to market and go further'), []);
+  assert.deepEqual(detect('Go developer'), ['Golang']);
+});
