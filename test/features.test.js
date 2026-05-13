@@ -122,3 +122,7 @@ test('handle different CI pipeline spellings', () => {
 test('prefer the full platform name over a partial provider', () => {
   assert.deepEqual(detect('Azure DevOps, GitHub Actions'), ['Azure DevOps', 'GitHub Actions']);
 });
+
+test('match plural REST endpoints as separate concepts', () => {
+  assert.deepEqual(detect('RESTful APIs'), ['REST', 'API']);
+});
