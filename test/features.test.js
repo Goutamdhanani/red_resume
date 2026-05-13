@@ -118,3 +118,7 @@ test('avoid inferring Go from common prose', () => {
 test('handle different CI pipeline spellings', () => {
   assert.deepEqual(detect('CI-CD, CICD, CI/CD and CI CD'), ['CI/CD']);
 });
+
+test('prefer the full platform name over a partial provider', () => {
+  assert.deepEqual(detect('Azure DevOps, GitHub Actions'), ['Azure DevOps', 'GitHub Actions']);
+});
