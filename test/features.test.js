@@ -126,3 +126,7 @@ test('prefer the full platform name over a partial provider', () => {
 test('match plural REST endpoints as separate concepts', () => {
   assert.deepEqual(detect('RESTful APIs'), ['REST', 'API']);
 });
+
+test('keep independent scans free of previous matches', () => {
+  for (let i = 0; i < 3; i++) assert.deepEqual(detect('ReactJS'), ['React']);
+});
