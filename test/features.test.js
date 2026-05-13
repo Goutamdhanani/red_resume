@@ -114,3 +114,7 @@ test('avoid inferring Go from common prose', () => {
   assert.deepEqual(detect('Go to market and go further'), []);
   assert.deepEqual(detect('Go developer'), ['Golang']);
 });
+
+test('handle different CI pipeline spellings', () => {
+  assert.deepEqual(detect('CI-CD, CICD, CI/CD and CI CD'), ['CI/CD']);
+});
