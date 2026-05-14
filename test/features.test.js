@@ -135,3 +135,7 @@ test('canonicalize underscore-separated profile keys', () => {
   assert.equal(skillName('github_actions'), 'GitHub Actions');
   assert.equal(skillName('infrastructure_as_code'), 'Infrastructure as Code');
 });
+
+test('preserve unrecognized profile names', () => {
+  assert.equal(skillName('Custom_widget'), 'Custom widget');
+});
