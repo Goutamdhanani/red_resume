@@ -130,3 +130,8 @@ test('match plural REST endpoints as separate concepts', () => {
 test('keep independent scans free of previous matches', () => {
   for (let i = 0; i < 3; i++) assert.deepEqual(detect('ReactJS'), ['React']);
 });
+
+test('canonicalize underscore-separated profile keys', () => {
+  assert.equal(skillName('github_actions'), 'GitHub Actions');
+  assert.equal(skillName('infrastructure_as_code'), 'Infrastructure as Code');
+});
