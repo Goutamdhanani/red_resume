@@ -62,3 +62,20 @@ function groupSkills(group) {
   }
   return result;
 }
+
+function weightedSkills(source, depth = 0) {
+  if (source == null) return [];
+  if (Array.isArray(source)) return strings(source, 'Profile skills').map(name => [name, 1]);
+  check(depth < 8 && record(source), 'Profile skills need names with numeric weights or a list of names.');
+  const result = [];
+  for (const [key, item] of Object.entries(source)) {
+    const weight = record(item) ? item.weight ?? item.overall : item;
+    if (typeof weight === 'number' && Number.isFinite(weight)) {
+      if (weight > 0) result.push([skillName(key), weight]);
+      if (item.services) result.push(...weightedSkills(item.services, depth + 1));
+    } else if (record(item) || Array.isArray(item)) {
+      result.push(...weightedSkills(item, depth + 1));
+    } else check(false, 'Invalid skill weight for ' + key + '.');
+  }
+  return result;
+}
