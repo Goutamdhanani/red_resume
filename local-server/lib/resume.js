@@ -33,3 +33,15 @@ function strings(values, field) {
   check(Array.isArray(values) && values.every(v => typeof v === 'string'), field + ' must be a list of strings.');
   return values.map(plain).filter(Boolean);
 }
+
+function items(source, field) {
+  if (source == null || source.visible === false) return [];
+  const data = source.items ?? source;
+  check(Array.isArray(data) && data.every(v => typeof v === 'string' || record(v)),
+    field + ' needs a list of entries.');
+  return data.filter(v => v.visible !== false);
+}
+
+function link(value) {
+  return plain(value?.href ?? value);
+}
