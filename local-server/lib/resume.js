@@ -45,3 +45,20 @@ function items(source, field) {
 function link(value) {
   return plain(value?.href ?? value);
 }
+
+// The old editor sometimes separated an AWS service list at commas and
+// left the first skill prefixed with the category label.
+function groupSkills(group) {
+  if (typeof group === 'string') return [plain(group)];
+  const words = strings(group.keywords, 'Skill keywords');
+  if (!words.length) return [plain(group.name)];
+  words[0] = words[0].replace(/^[^:]{0,50}:\s*/, '');
+  const result = [];
+  for (const word of words) {
+    const last = result.at(-1);
+    if (last && last.lastIndexOf('(') > last.lastIndexOf(')')) {
+      result[result.length - 1] += ', ' + word;
+    } else result.push(word);
+  }
+  return result;
+}
