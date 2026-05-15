@@ -79,3 +79,28 @@ function weightedSkills(source, depth = 0) {
   }
   return result;
 }
+
+const sectionTitles = {
+  experience: 'Experience', projects: 'Projects', achievements: 'Achievements',
+  education: 'Education', certifications: 'Certifications', awards: 'Awards',
+  volunteer: 'Volunteering', publications: 'Publications', languages: 'Languages',
+  interests: 'Interests', references: 'References',
+};
+
+function entry(item) {
+  if (typeof item === 'string') return { title: plain(item), date: '', detail: '' };
+  const title = unique([
+    item.position, item.title, item.name, item.degree, item.studyType, item.area,
+    item.company, item.school, item.institution, item.organization, item.awarder,
+    item.issuer, item.publisher, item.location,
+  ].map(plain)).join(' · ');
+  const detail = unique([
+    plain(item.description), plain(item.summary), plain(item.detail), ...strings(item.highlights, 'Highlights'),
+    ...strings(item.bullets, 'Bullets'), plain(item.score), plain(item.fluency),
+    ...[item.tech, item.keywords].map(list => strings(list, 'Technologies').join(', ')),
+    link(item.url),
+  ]).join('\n');
+  const date = plain(item.duration || item.date || item.year)
+    || [item.startDate, item.endDate].map(plain).filter(Boolean).join(' – ');
+  return { title, date, detail };
+}
