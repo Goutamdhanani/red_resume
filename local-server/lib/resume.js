@@ -17,3 +17,19 @@ function plain(value) {
   const clean = /<\/?[a-z][^>]*>|&\w+;|&#\d+;/i.test(value) ? fromHtml(value) : value;
   return clean.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
 }
+
+function unique(values) {
+  const seen = new Set();
+  return values.filter(value => {
+    const key = normalize(value);
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function strings(values, field) {
+  if (values == null) return [];
+  check(Array.isArray(values) && values.every(v => typeof v === 'string'), field + ' must be a list of strings.');
+  return values.map(plain).filter(Boolean);
+}
