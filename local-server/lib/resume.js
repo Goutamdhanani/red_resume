@@ -104,3 +104,40 @@ function entry(item) {
     || [item.startDate, item.endDate].map(plain).filter(Boolean).join(' – ');
   return { title, date, detail };
 }
+
+function sectionsFor(base, profile) {
+  const sections = [];
+  function add(title, data) {
+    const used = new Set();
+    const entries = data.map(entry).filter(e => {
+      const key = JSON.stringify(e);
+      if ((!e.title && !e.detail) || used.has(key)) return false;
+      used.add(key);
+      return true;
+    });
+    if (entries.length) sections.push({ title, entries });
+  }
+  // Downloaded JSON has printable sections instead of the editor's dictionary.
+  if (Array.isArray(base.sections)) {
+    for (const group of base.sections) {
+      check(record(group) && typeof group.title === 'string', 'Invalid exported section.');
+      if (group.visible !== false) add(plain(group.title), items(group.entries, group.title));
+    }
+  }
+  for (const [key, title] of Object.entries(sectionTitles)) {
+    const source = base.sections?.[key] ?? base[key];
+    if (source?.visible === false) continue;
+    let extra = profile[key];
+    // The weighted profile is a private inventory. Only selected projects
+    // from the base are for publication, not the entire project dictionary.
+    if (record(extra) && key === 'projects') extra = [];
+    if (record(extra) && key === 'certifications') {
+      extra = source ? [] : Object.values(extra).flat();
+    }
+    add(title, [...items(source, title), ...items(extra, title)]);
+  }
+  for (const section of Object.values(base.sections?.custom || {})) {
+    add(plain(section.name) || 'Other', items(section, 'Custom section'));
+  }
+  return sections;
+}
