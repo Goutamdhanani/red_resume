@@ -141,3 +141,35 @@ function sectionsFor(base, profile) {
   }
   return sections;
 }
+
+function merge(base, profile) {
+  check(record(base), 'Resume base must be a JSON object.');
+  check(record(profile) && ['summary', 'skills', 'projects', 'certifications', 'achievements', 'experience', 'education']
+    .some(key => Object.hasOwn(profile, key)), 'Select a profile with a summary, skills or career details.');
+  const basics = base.basics ?? base;
+  const name = text(plain(basics.name), 'Candidate name', 150);
+  if (profile.identity?.name) {
+    check(normalize(plain(profile.identity.name)) === normalize(name),
+      'The profile and resume base have different names. Check your files.');
+  }
+  const summarySource = base.sections?.summary ?? base.summary;
+  check(profile.summary == null || typeof profile.summary === 'string', 'Profile summary must be text.');
+  const summary = summarySource?.visible === false ? '' :
+    plain(profile.summary) || plain(summarySource?.content ?? summarySource);
+  const links = items(base.sections?.profiles, 'Profiles').map(p => link(p.url) || plain(p.username));
+  const contacts = unique([plain(basics.email), plain(basics.phone), plain(basics.location),
+    link(basics.url), link(basics.website), link(basics.linkedin), link(basics.github), ...links,
+    ...strings(basics.contacts, 'Contacts')]);
+  const skillSource = base.sections?.skills ?? base.skills;
+  const skills = unique(items(skillSource, 'Skills').flatMap(groupSkills));
+  const weights = skillSource?.visible === false ? [] : weightedSkills(profile.skills);
+  const sections = sectionsFor(base, profile);
+  check(skills.length || weights.length || summary || sections.length,
+    'Add a summary, skills or career details before compiling.');
+  return {
+    resume: { name, headline: plain(basics.headline), contacts, summary, skills, sections },
+    weights,
+  };
+}
+
+module.exports = { merge, plain, weightedSkills, groupSkills };
