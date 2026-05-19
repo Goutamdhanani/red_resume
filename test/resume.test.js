@@ -1,0 +1,15 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { merge, plain, weightedSkills, groupSkills } = require('../local-server/lib/resume');
+const { prioritize, score } = require('../local-server/lib/match');
+const { extract } = require('../local-server/lib/features');
+
+const base = { name: 'Ali', skills: ['React', 'Node.js', 'Git'] };
+const profile = { summary: 'Built web services.' };
+
+test('compile the bundled example pair', () => {
+  const { resume } = merge(require('../resumes/resume_base.json'), require('../resumes/resume_profile.json'));
+  assert.equal(resume.name, 'John Doe');
+  assert.ok(resume.sections.find(s => s.title === 'Education'));
+  assert.ok(resume.sections.find(s => s.title === 'Projects'));
+});
