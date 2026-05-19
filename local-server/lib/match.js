@@ -23,3 +23,22 @@ function prioritize(merged, features) {
   ranked.sort((a, b) => b.rank - a.rank || b.weight - a.weight);
   return { ...resume, skills: ranked.map(item => item.label) };
 }
+
+// Use the same visible fields the PDF renderer and preview consume. Contact
+// URLs, private profile fields, file names and job IDs are never evidence.
+function evidence(resume) {
+  const sources = new Map();
+  function add(section, content) {
+    for (const name of detect(content)) {
+      if (!sources.has(name)) sources.set(name, new Set());
+      sources.get(name).add(section);
+    }
+  }
+  add('Headline', resume.headline);
+  add('Summary', resume.summary);
+  for (const skill of resume.skills) add('Skills', skill);
+  for (const { title, entries } of resume.sections) {
+    for (const row of entries) add(title, row.title + '\n' + row.detail.replace(/https?:\/\/\S+/gi, ''));
+  }
+  return sources;
+}
