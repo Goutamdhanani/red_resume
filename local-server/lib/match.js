@@ -42,3 +42,20 @@ function evidence(resume) {
   }
   return sources;
 }
+
+function score(resume, features) {
+  const sources = evidence(resume);
+  const matched_keywords = features.skills.filter(s => sources.has(s));
+  const missing_keywords = features.skills.filter(s => !sources.has(s));
+  const coverage = terms => terms.length
+    ? Math.round(100 * terms.filter(s => sources.has(s)).length / terms.length) : null;
+  return {
+    overall_score: coverage(features.skills),
+    required_score: coverage(features.required_skills),
+    optional_score: coverage(features.optional_skills),
+    matched_keywords, missing_keywords,
+    evidence: Object.fromEntries(matched_keywords.map(s => [s, [...sources.get(s)]])),
+  };
+}
+
+module.exports = { prioritize, score };
