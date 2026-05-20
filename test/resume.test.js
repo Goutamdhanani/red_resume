@@ -13,3 +13,7 @@ test('compile the bundled example pair', () => {
   assert.ok(resume.sections.find(s => s.title === 'Education'));
   assert.ok(resume.sections.find(s => s.title === 'Projects'));
 });
+
+test('reject a non-object base', () => {
+  for (const value of [false, null, [], '']) assert.throws(() => merge(value, profile), /object/);
+});
