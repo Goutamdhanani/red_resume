@@ -27,3 +27,7 @@ test('reject empty or unrelated profiles', () => {
   assert.throws(() => merge(base, {}), /profile/);
   assert.throws(() => merge(base, { random: true }), /profile/);
 });
+
+test('reject unexpected summary data', () => {
+  assert.throws(() => merge(base, { summary: {} }), /summary/);
+});
