@@ -22,3 +22,8 @@ test('require a usable candidate name', () => {
   assert.throws(() => merge({ name: ' ' }, profile), /name/);
   assert.throws(() => merge({}, profile), /name/);
 });
+
+test('reject empty or unrelated profiles', () => {
+  assert.throws(() => merge(base, {}), /profile/);
+  assert.throws(() => merge(base, { random: true }), /profile/);
+});
