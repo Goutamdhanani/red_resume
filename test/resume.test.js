@@ -17,3 +17,8 @@ test('compile the bundled example pair', () => {
 test('reject a non-object base', () => {
   for (const value of [false, null, [], '']) assert.throws(() => merge(value, profile), /object/);
 });
+
+test('require a usable candidate name', () => {
+  assert.throws(() => merge({ name: ' ' }, profile), /name/);
+  assert.throws(() => merge({}, profile), /name/);
+});
