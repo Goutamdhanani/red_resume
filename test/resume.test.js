@@ -31,3 +31,7 @@ test('reject empty or unrelated profiles', () => {
 test('reject unexpected summary data', () => {
   assert.throws(() => merge(base, { summary: {} }), /summary/);
 });
+
+test('prevent mixing candidates with different identities', () => {
+  assert.throws(() => merge(base, { ...profile, identity: { name: 'Other' } }), /different names/);
+});
