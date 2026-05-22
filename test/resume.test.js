@@ -35,3 +35,7 @@ test('reject unexpected summary data', () => {
 test('prevent mixing candidates with different identities', () => {
   assert.throws(() => merge(base, { ...profile, identity: { name: 'Other' } }), /different names/);
 });
+
+test('allow a case difference in the same identity', () => {
+  assert.equal(merge(base, { ...profile, identity: { name: ' ALI ' } }).resume.name, base.name);
+});
