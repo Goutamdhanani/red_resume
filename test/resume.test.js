@@ -39,3 +39,8 @@ test('prevent mixing candidates with different identities', () => {
 test('allow a case difference in the same identity', () => {
   assert.equal(merge(base, { ...profile, identity: { name: ' ALI ' } }).resume.name, base.name);
 });
+
+test('discard private inventory metadata', () => {
+  const { resume } = merge(base, { ...profile, meta: { private: 'secret' }, job_targeting: ['secret'] });
+  assert.doesNotMatch(JSON.stringify(resume), /secret/);
+});
