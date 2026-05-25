@@ -54,3 +54,9 @@ test('prefer profile summary while keeping base identity', () => {
 test('fall back to the base summary when the profile is blank', () => {
   assert.equal(merge({ ...base, summary: 'Base' }, { summary: ' ' }).resume.summary, 'Base');
 });
+
+test('normalize HTML entities and list boundaries', () => {
+  const text = plain('<p>R&amp;D</p><ul><li>One</li><li>Two</li></ul>');
+  assert.match(text, /R&D/);
+  assert.match(text, /One\n.*Two/);
+});
