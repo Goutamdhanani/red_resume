@@ -44,3 +44,9 @@ test('discard private inventory metadata', () => {
   const { resume } = merge(base, { ...profile, meta: { private: 'secret' }, job_targeting: ['secret'] });
   assert.doesNotMatch(JSON.stringify(resume), /secret/);
 });
+
+test('prefer profile summary while keeping base identity', () => {
+  const { resume } = merge({ ...base, summary: 'Old' }, { ...profile, name: 'Other' });
+  assert.equal(resume.name, base.name);
+  assert.equal(resume.summary, profile.summary);
+});
