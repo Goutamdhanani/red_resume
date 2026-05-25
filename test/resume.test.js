@@ -64,3 +64,7 @@ test('normalize HTML entities and list boundaries', () => {
 test('omit embedded scripts and image labels', () => {
   assert.equal(plain('<script>Python</script><img alt="Rust" />Java'), 'Java');
 });
+
+test('combine split service groups from the prototype', () => {
+  assert.deepEqual(groupSkills({ keywords: ['Cloud: AWS (EC2', 'S3', 'IAM)', 'Git'] }), ['AWS (EC2, S3, IAM)', 'Git']);
+});
