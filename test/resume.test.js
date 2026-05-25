@@ -60,3 +60,7 @@ test('normalize HTML entities and list boundaries', () => {
   assert.match(text, /R&D/);
   assert.match(text, /One\n.*Two/);
 });
+
+test('omit embedded scripts and image labels', () => {
+  assert.equal(plain('<script>Python</script><img alt="Rust" />Java'), 'Java');
+});
