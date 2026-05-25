@@ -50,3 +50,7 @@ test('prefer profile summary while keeping base identity', () => {
   assert.equal(resume.name, base.name);
   assert.equal(resume.summary, profile.summary);
 });
+
+test('fall back to the base summary when the profile is blank', () => {
+  assert.equal(merge({ ...base, summary: 'Base' }, { summary: ' ' }).resume.summary, 'Base');
+});
