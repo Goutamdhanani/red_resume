@@ -68,3 +68,7 @@ test('omit embedded scripts and image labels', () => {
 test('combine split service groups from the prototype', () => {
   assert.deepEqual(groupSkills({ keywords: ['Cloud: AWS (EC2', 'S3', 'IAM)', 'Git'] }), ['AWS (EC2, S3, IAM)', 'Git']);
 });
+
+test('accept named groups with no keyword list', () => {
+  assert.deepEqual(groupSkills({ name: 'Django' }), ['Django']);
+});
