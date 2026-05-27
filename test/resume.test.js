@@ -72,3 +72,8 @@ test('combine split service groups from the prototype', () => {
 test('accept named groups with no keyword list', () => {
   assert.deepEqual(groupSkills({ name: 'Django' }), ['Django']);
 });
+
+test('deduplicate skill names ignoring case and whitespace', () => {
+  const { resume } = merge({ name: 'Lee', skills: ['Git', ' git ', 'GIT'] }, profile);
+  assert.deepEqual(resume.skills, ['Git']);
+});
