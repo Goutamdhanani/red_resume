@@ -81,3 +81,7 @@ test('deduplicate skill names ignoring case and whitespace', () => {
 test('read profile skill lists', () => {
   assert.deepEqual(weightedSkills(['Rust', 'Python']), [['Rust', 1], ['Python', 1]]);
 });
+
+test('accept profile weights in metadata records', () => {
+  assert.deepEqual(weightedSkills({ python: { weight: 0.75 } }), [['Python', 0.75]]);
+});
