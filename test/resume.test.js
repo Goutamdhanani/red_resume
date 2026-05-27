@@ -77,3 +77,7 @@ test('deduplicate skill names ignoring case and whitespace', () => {
   const { resume } = merge({ name: 'Lee', skills: ['Git', ' git ', 'GIT'] }, profile);
   assert.deepEqual(resume.skills, ['Git']);
 });
+
+test('read profile skill lists', () => {
+  assert.deepEqual(weightedSkills(['Rust', 'Python']), [['Rust', 1], ['Python', 1]]);
+});
