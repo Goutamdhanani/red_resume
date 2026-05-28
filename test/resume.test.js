@@ -85,3 +85,8 @@ test('read profile skill lists', () => {
 test('accept profile weights in metadata records', () => {
   assert.deepEqual(weightedSkills({ python: { weight: 0.75 } }), [['Python', 0.75]]);
 });
+
+test('extract nested cloud services and provider weights', () => {
+  const skills = { cloud: { aws: { overall: 0.9, services: { ec2: 0.8, s3: 0.7 } } } };
+  assert.deepEqual(weightedSkills(skills), [['AWS', 0.9], ['EC2', 0.8], ['S3', 0.7]]);
+});
