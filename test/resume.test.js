@@ -94,3 +94,8 @@ test('extract nested cloud services and provider weights', () => {
 test('omit zero or negative skill weights', () => {
   assert.deepEqual(weightedSkills({ Git: 0, Docker: -1 }), []);
 });
+
+test('bound recursive skill inventories', () => {
+  const nested = Array.from({ length: 10 }).reduce(acc => ({ nested: acc }), { Java: 1 });
+  assert.throws(() => weightedSkills(nested), /weights/);
+});
