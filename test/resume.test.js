@@ -103,3 +103,10 @@ test('bound recursive skill inventories', () => {
 test('report invalid skill weights', () => {
   assert.throws(() => weightedSkills({ git: 'maybe' }), /weight/);
 });
+
+test('convert visible nested profiles into contact links', () => {
+  const { resume } = merge({ basics: { name: 'Lee' }, sections: {
+    profiles: { items: [{ url: { href: 'example.com/lee' } }, { username: 'private', visible: false }] },
+  } }, profile);
+  assert.deepEqual(resume.contacts, ['example.com/lee']);
+});
