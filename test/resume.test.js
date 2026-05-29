@@ -99,3 +99,7 @@ test('bound recursive skill inventories', () => {
   const nested = Array.from({ length: 10 }).reduce(acc => ({ nested: acc }), { Java: 1 });
   assert.throws(() => weightedSkills(nested), /weights/);
 });
+
+test('report invalid skill weights', () => {
+  assert.throws(() => weightedSkills({ git: 'maybe' }), /weight/);
+});
