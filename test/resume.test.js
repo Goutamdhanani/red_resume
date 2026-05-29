@@ -110,3 +110,13 @@ test('convert visible nested profiles into contact links', () => {
   } }, profile);
   assert.deepEqual(resume.contacts, ['example.com/lee']);
 });
+
+test('omit hidden nested content and inventory skills', () => {
+  const hidden = { visible: false, items: ['secret'] };
+  const { resume, weights } = merge({ basics: { name: 'Lee' }, sections: {
+    summary: hidden, projects: hidden, skills: hidden, experience: { items: ['Analyst'] },
+  } }, { ...profile, skills: ['Python'] });
+  assert.deepEqual(weights, []);
+  assert.equal(resume.summary, '');
+  assert.doesNotMatch(JSON.stringify(resume), /secret/);
+});
