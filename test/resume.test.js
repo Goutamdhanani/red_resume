@@ -125,3 +125,8 @@ test('avoid publishing the entire private project dictionary', () => {
   const { resume } = merge(base, { projects: { internal: { stack: ['Rust'] } } });
   assert.deepEqual(resume.sections, []);
 });
+
+test('merge career entries without duplicate achievements', () => {
+  const { resume } = merge({ ...base, achievements: ['Shipped'] }, { achievements: ['Shipped', 'Led a team'] });
+  assert.equal(resume.sections[0].entries.length, 2);
+});
