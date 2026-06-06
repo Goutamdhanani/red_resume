@@ -120,3 +120,8 @@ test('omit hidden nested content and inventory skills', () => {
   assert.equal(resume.summary, '');
   assert.doesNotMatch(JSON.stringify(resume), /secret/);
 });
+
+test('avoid publishing the entire private project dictionary', () => {
+  const { resume } = merge(base, { projects: { internal: { stack: ['Rust'] } } });
+  assert.deepEqual(resume.sections, []);
+});
