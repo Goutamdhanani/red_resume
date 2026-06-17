@@ -137,3 +137,8 @@ test('convert institution, degree and graduation year', () => {
   assert.equal(row.date, '2018');
   assert.match(row.title, /BA.*College/);
 });
+
+test('support grouped certification inventories', () => {
+  const { resume } = merge(base, { certifications: { professional: ['One'], technical: ['Two'] } });
+  assert.deepEqual(resume.sections[0].entries.map(e => e.title), ['One', 'Two']);
+});
