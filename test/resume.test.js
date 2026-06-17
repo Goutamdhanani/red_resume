@@ -130,3 +130,10 @@ test('merge career entries without duplicate achievements', () => {
   const { resume } = merge({ ...base, achievements: ['Shipped'] }, { achievements: ['Shipped', 'Led a team'] });
   assert.equal(resume.sections[0].entries.length, 2);
 });
+
+test('convert institution, degree and graduation year', () => {
+  const { resume } = merge(base, { education: [{ school: 'College', degree: 'BA', year: 2018 }] });
+  const [row] = resume.sections[0].entries;
+  assert.equal(row.date, '2018');
+  assert.match(row.title, /BA.*College/);
+});
