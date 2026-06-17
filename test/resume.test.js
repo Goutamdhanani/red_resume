@@ -142,3 +142,8 @@ test('support grouped certification inventories', () => {
   const { resume } = merge(base, { certifications: { professional: ['One'], technical: ['Two'] } });
   assert.deepEqual(resume.sections[0].entries.map(e => e.title), ['One', 'Two']);
 });
+
+test('preserve custom editor sections', () => {
+  const { resume } = merge({ ...base, sections: { custom: { id: { name: 'Teaching', items: ['Tutor'] } } } }, profile);
+  assert.equal(resume.sections[0].title, 'Teaching');
+});
