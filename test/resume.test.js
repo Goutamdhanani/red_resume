@@ -147,3 +147,8 @@ test('preserve custom editor sections', () => {
   const { resume } = merge({ ...base, sections: { custom: { id: { name: 'Teaching', items: ['Tutor'] } } } }, profile);
   assert.equal(resume.sections[0].title, 'Teaching');
 });
+
+test('keep project highlights and technologies visible', () => {
+  const { resume } = merge(base, { projects: [{ name: 'Project', highlights: ['Shipped'], tech: ['Rust'] }] });
+  assert.match(resume.sections[0].entries[0].detail, /Shipped\nRust/);
+});
