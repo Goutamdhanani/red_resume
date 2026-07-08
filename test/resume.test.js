@@ -157,3 +157,8 @@ test('validate list entries before formatting', () => {
   assert.throws(() => merge({ ...base, experience: [null] }, profile), /Experience/);
   assert.throws(() => merge(base, { projects: [{ tech: [false] }] }), /Technologies/);
 });
+
+test('never add a requirement without supporting input', () => {
+  const output = prioritize(merge(base, profile), extract('Rust, Git, AWS'));
+  assert.deepEqual(output.skills, ['Git', 'React', 'Node.js']);
+});
