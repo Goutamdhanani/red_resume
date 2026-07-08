@@ -152,3 +152,8 @@ test('keep project highlights and technologies visible', () => {
   const { resume } = merge(base, { projects: [{ name: 'Project', highlights: ['Shipped'], tech: ['Rust'] }] });
   assert.match(resume.sections[0].entries[0].detail, /Shipped\nRust/);
 });
+
+test('validate list entries before formatting', () => {
+  assert.throws(() => merge({ ...base, experience: [null] }, profile), /Experience/);
+  assert.throws(() => merge(base, { projects: [{ tech: [false] }] }), /Technologies/);
+});
