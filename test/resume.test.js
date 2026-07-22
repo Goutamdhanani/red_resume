@@ -173,3 +173,8 @@ test('order equally relevant skills by profile weight', () => {
   const inputs = merge(base, { skills: { git: 0.9, react: 0.5 } });
   assert.deepEqual(prioritize(inputs, extract('React, Git')).skills, ['Git', 'React', 'Node.js']);
 });
+
+test('put required terms above preferred terms regardless of weight', () => {
+  const inputs = merge(base, { skills: { git: 1, react: 0.1 } });
+  assert.deepEqual(prioritize(inputs, extract('Required: React\nPreferred: Git')).skills, ['React', 'Git', 'Node.js']);
+});
