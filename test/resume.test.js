@@ -168,3 +168,8 @@ test('promote relevant skills from the weighted profile only', () => {
   const output = prioritize(inputs, extract('Rust and AWS'));
   assert.deepEqual(output.skills, ['Rust', ...base.skills]);
 });
+
+test('order equally relevant skills by profile weight', () => {
+  const inputs = merge(base, { skills: { git: 0.9, react: 0.5 } });
+  assert.deepEqual(prioritize(inputs, extract('React, Git')).skills, ['Git', 'React', 'Node.js']);
+});
