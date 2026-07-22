@@ -162,3 +162,9 @@ test('never add a requirement without supporting input', () => {
   const output = prioritize(merge(base, profile), extract('Rust, Git, AWS'));
   assert.deepEqual(output.skills, ['Git', 'React', 'Node.js']);
 });
+
+test('promote relevant skills from the weighted profile only', () => {
+  const inputs = merge(base, { skills: { rust: 0.6, Docker: 0.7 } });
+  const output = prioritize(inputs, extract('Rust and AWS'));
+  assert.deepEqual(output.skills, ['Rust', ...base.skills]);
+});
