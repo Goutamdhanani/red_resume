@@ -183,3 +183,10 @@ test('avoid duplicating a skill already present under an alias', () => {
   const inputs = merge(base, { skills: ['ReactJS'] });
   assert.deepEqual(prioritize(inputs, extract('React')).skills, base.skills);
 });
+
+test('leave inputs unchanged across job previews', () => {
+  const inputs = merge(base, profile);
+  const original = structuredClone(inputs);
+  prioritize(inputs, extract('Git'));
+  assert.deepEqual(inputs, original);
+});
