@@ -178,3 +178,8 @@ test('put required terms above preferred terms regardless of weight', () => {
   const inputs = merge(base, { skills: { git: 1, react: 0.1 } });
   assert.deepEqual(prioritize(inputs, extract('Required: React\nPreferred: Git')).skills, ['React', 'Git', 'Node.js']);
 });
+
+test('avoid duplicating a skill already present under an alias', () => {
+  const inputs = merge(base, { skills: ['ReactJS'] });
+  assert.deepEqual(prioritize(inputs, extract('React')).skills, base.skills);
+});
