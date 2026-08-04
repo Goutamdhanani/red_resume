@@ -209,3 +209,8 @@ test('distinguish no recognized terms from a zero score', () => {
   assert.equal(score(resume, extract('Pottery')).overall_score, null);
   assert.equal(score(resume, extract('Swift')).overall_score, 0);
 });
+
+test('exclude contact URLs and names from scoring', () => {
+  const { resume } = merge({ ...base, name: 'Ruby', github: 'github.com/python' }, profile);
+  assert.deepEqual(score(resume, extract('Ruby and Python and GitHub')).matched_keywords, []);
+});
