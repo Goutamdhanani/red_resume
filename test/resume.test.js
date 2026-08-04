@@ -190,3 +190,10 @@ test('leave inputs unchanged across job previews', () => {
   prioritize(inputs, extract('Git'));
   assert.deepEqual(inputs, original);
 });
+
+test('calculate coverage without inflating repeated evidence', () => {
+  const result = score(merge(base, { summary: 'React React' }).resume, extract('React, Git and Docker'));
+  assert.equal(result.overall_score, 67);
+  assert.deepEqual(result.missing_keywords, ['Docker']);
+  assert.deepEqual(result.evidence.React, ['Summary', 'Skills']);
+});
