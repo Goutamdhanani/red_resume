@@ -203,3 +203,9 @@ test('show distinct percentages for core and preferred skills', () => {
   assert.equal(result.required_score, 100);
   assert.equal(result.optional_score, 50);
 });
+
+test('distinguish no recognized terms from a zero score', () => {
+  const { resume } = merge(base, profile);
+  assert.equal(score(resume, extract('Pottery')).overall_score, null);
+  assert.equal(score(resume, extract('Swift')).overall_score, 0);
+});
