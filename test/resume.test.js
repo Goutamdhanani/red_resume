@@ -197,3 +197,9 @@ test('calculate coverage without inflating repeated evidence', () => {
   assert.deepEqual(result.missing_keywords, ['Docker']);
   assert.deepEqual(result.evidence.React, ['Summary', 'Skills']);
 });
+
+test('show distinct percentages for core and preferred skills', () => {
+  const result = score(merge(base, profile).resume, extract('Git\nOptional: SQL, NodeJS'));
+  assert.equal(result.required_score, 100);
+  assert.equal(result.optional_score, 50);
+});
