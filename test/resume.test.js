@@ -214,3 +214,10 @@ test('exclude contact URLs and names from scoring', () => {
   const { resume } = merge({ ...base, name: 'Ruby', github: 'github.com/python' }, profile);
   assert.deepEqual(score(resume, extract('Ruby and Python and GitHub')).matched_keywords, []);
 });
+
+test('find evidence in work descriptions and project stacks', () => {
+  const { resume } = merge({ ...base, experience: [{ description: 'Built APIs' }] },
+    { projects: [{ name: 'Example', tech: ['Azure'] }] });
+  const result = score(resume, extract('APIs and Azure'));
+  assert.deepEqual(result.evidence, { API: ['Experience'], Azure: ['Projects'] });
+});
