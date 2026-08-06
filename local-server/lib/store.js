@@ -17,3 +17,18 @@ async function read(file) {
     throw error;
   }
 }
+
+// Readers only see complete snapshots, even if a save is interrupted.
+async function write(file, data, exclusive = false) {
+  await fs.mkdir(path.dirname(file), { recursive: true, mode: 0o700 });
+  const temporary = file + '.' + randomUUID() + '.tmp';
+  try {
+    await fs.writeFile(temporary, JSON.stringify(data, null, 2), { flag: 'wx', mode: 0o600 });
+    if (exclusive) await fs.link(temporary, file);
+    else await fs.rename(temporary, file);
+  } finally {
+    await fs.unlink(temporary).catch(error => {
+      if (error.code !== 'ENOENT') throw error;
+    });
+  }
+}
