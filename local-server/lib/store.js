@@ -32,3 +32,26 @@ async function write(file, data, exclusive = false) {
     });
   }
 }
+
+function workspace(root = process.env.RESUME_DATA_DIR || defaultData) {
+  const folder = path.resolve(root);
+  const jobs = path.join(folder, 'jobs');
+  const jobFile = id => path.join(jobs, jobId(id) + '.json');
+  const sourceFile = key => path.join(folder, key + '.json');
+
+  async function loadSource(key = 'current') {
+    check(['current', 'sample', 'restored'].includes(key), 'Choose a saved source or the example files.');
+    if (key === 'sample') {
+      const base = await read(path.join(project, 'resumes/resume_base.json'));
+      const profile = await read(path.join(project, 'resumes/resume_profile.json'));
+      return { id: 'sample', names: ['resume_base.json', 'resume_profile.json'], ...merge(base, profile) };
+    }
+    const input = await read(sourceFile(key));
+    check(input, 'Load both resume files first.', 404);
+    return { id: input.id, names: input.names, ...merge(input.base, input.profile) };
+  }
+
+  return { folder, loadSource };
+}
+
+module.exports = { workspace, read, write };
