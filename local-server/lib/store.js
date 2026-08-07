@@ -51,7 +51,17 @@ function workspace(root = process.env.RESUME_DATA_DIR || defaultData) {
     return { id: input.id, names: input.names, ...merge(input.base, input.profile) };
   }
 
-  return { folder, loadSource };
+  async function saveSource(base, profile, names, restored = false) {
+    const merged = merge(base, profile);
+    check(Array.isArray(names) && names.length === 2 && names.every(n => typeof n === 'string' && n.length <= 255),
+      'Two valid file names are required.');
+    const key = restored ? 'restored' : 'current';
+    const id = restored ? 'restored' : randomUUID();
+    await write(sourceFile(key), { id, names, base, profile }, restored);
+    return { id, names, ...merged };
+  }
+
+  return { folder, loadSource, saveSource };
 }
 
 module.exports = { workspace, read, write };
