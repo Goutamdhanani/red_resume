@@ -61,7 +61,13 @@ function workspace(root = process.env.RESUME_DATA_DIR || defaultData) {
     return { id, names, ...merged };
   }
 
-  return { folder, loadSource, saveSource };
+  async function getJob(value) {
+    const job = await read(jobFile(value));
+    check(job, 'Job not found. Save a job description first.', 404);
+    return job;
+  }
+
+  return { folder, loadSource, saveSource, getJob };
 }
 
 module.exports = { workspace, read, write };
