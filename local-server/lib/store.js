@@ -100,7 +100,14 @@ function workspace(root = process.env.RESUME_DATA_DIR || defaultData) {
     return { jobs: rows, sources: [...sources, 'sample'] };
   }
 
-  return { folder, loadSource, saveSource, getJob, createJob, list };
+  async function preview(value, source = 'current', sourceId) {
+    const job = await getJob(value);
+    const loaded = await loadSource(source);
+    check(!sourceId || sourceId === loaded.id, 'Your input files changed. Reload them to continue.', 409);
+    return { job, source_id: loaded.id, resume: prioritize(loaded, job.features) };
+  }
+
+  return { folder, loadSource, saveSource, getJob, createJob, list, preview };
 }
 
 module.exports = { workspace, read, write };
