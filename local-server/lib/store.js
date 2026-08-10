@@ -107,7 +107,21 @@ function workspace(root = process.env.RESUME_DATA_DIR || defaultData) {
     return { job, source_id: loaded.id, resume: prioritize(loaded, job.features) };
   }
 
-  return { folder, loadSource, saveSource, getJob, createJob, list, preview };
+  async function generate(value, source, sourceId, summary) {
+    const { job, resume, source_id } = await preview(value, source, sourceId);
+    if (summary !== undefined && summary !== resume.summary) {
+      check(typeof summary === 'string' && summary.length <= 4000, 'Use up to 4,000 characters for your summary.');
+      resume.summary = summary.trim();
+    }
+    const run_id = randomUUID();
+    const at = new Date().toISOString();
+    const result = { run_id, job_id: job.job_id, source_id, generated_at: at, resume, score: score(resume, job.features) };
+    await write(path.join(folder, 'runs', run_id + '.json'), result, true);
+    await write(path.join(folder, 'latest', job.job_id + '.json'), { id: run_id, at });
+    return result;
+  }
+
+  return { folder, loadSource, saveSource, getJob, createJob, list, preview, generate };
 }
 
 module.exports = { workspace, read, write };
