@@ -67,7 +67,22 @@ function workspace(root = process.env.RESUME_DATA_DIR || defaultData) {
     return job;
   }
 
-  return { folder, loadSource, saveSource, getJob };
+  async function createJob(value, raw) {
+    const id = jobId(value);
+    const jd_text = clean(raw);
+    const job = { job_id: id, jd_text, features: extract(jd_text), created: new Date().toISOString() };
+    try {
+      await write(jobFile(id), job, true);
+      return job;
+    } catch (error) {
+      if (error.code !== 'EEXIST') throw error;
+      const previous = await getJob(id);
+      check(previous.jd_text === jd_text, 'That job ID already exists. Choose a different ID to keep both versions.', 409);
+      return previous;
+    }
+  }
+
+  return { folder, loadSource, saveSource, getJob, createJob };
 }
 
 module.exports = { workspace, read, write };
