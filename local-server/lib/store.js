@@ -82,7 +82,25 @@ function workspace(root = process.env.RESUME_DATA_DIR || defaultData) {
     }
   }
 
-  return { folder, loadSource, saveSource, getJob, createJob };
+  async function list() {
+    await fs.mkdir(jobs, { recursive: true });
+    const rows = [];
+    for (const name of await fs.readdir(jobs)) {
+      if (!/^[a-z0-9_-]+\.json$/.test(name)) continue;
+      const { job_id, features, created } = await getJob(name.slice(0, -5));
+      const last = await read(path.join(folder, 'latest', job_id + '.json'));
+      rows.push({ job_id, title: features.job_title, company: features.company,
+        run_id: last?.id, updated: last?.at ?? created });
+    }
+    rows.sort((a, b) => b.updated.localeCompare(a.updated));
+    const sources = [];
+    for (const key of ['current', 'restored']) {
+      if (await read(sourceFile(key))) sources.push(key);
+    }
+    return { jobs: rows, sources: [...sources, 'sample'] };
+  }
+
+  return { folder, loadSource, saveSource, getJob, createJob, list };
 }
 
 module.exports = { workspace, read, write };
