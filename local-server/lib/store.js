@@ -121,7 +121,17 @@ function workspace(root = process.env.RESUME_DATA_DIR || defaultData) {
     return result;
   }
 
-  return { folder, loadSource, saveSource, getJob, createJob, list, preview, generate };
+  async function result(value, run) {
+    const id = jobId(value);
+    const key = run ?? (await read(path.join(folder, 'latest', id + '.json')))?.id;
+    check(key, 'Generate a resume for this job first.', 404);
+    check(typeof key === 'string' && /^[a-f0-9-]{36}$/.test(key), 'Invalid resume version.');
+    const saved = await read(path.join(folder, 'runs', key + '.json'));
+    check(saved?.job_id === id, 'No matching resume version for this job.', 404);
+    return saved;
+  }
+
+  return { folder, loadSource, saveSource, createJob, getJob, list, preview, generate, result };
 }
 
 module.exports = { workspace, read, write };
