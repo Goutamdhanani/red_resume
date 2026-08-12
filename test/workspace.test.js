@@ -1,0 +1,23 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const os = require('node:os');
+const fs = require('node:fs/promises');
+const { workspace, read, write } = require('../local-server/lib/store');
+const { jobId, parseJson } = require('../local-server/lib/validation');
+const { importPrototype, jobText } = require('../scripts/import');
+const { merge } = require('../local-server/lib/resume');
+
+async function setup(t) {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'resume-test-'));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  return workspace(root);
+}
+
+const base = { name: 'Jess', skills: ['React'] };
+const profile = { summary: 'Web designer' };
+const names = ['one.json', 'two.json'];
+
+test('normalize case for portable job keys', () => {
+  assert.equal(jobId('Job_22-A'), 'job_22-a');
+});
