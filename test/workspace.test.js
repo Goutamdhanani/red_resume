@@ -31,3 +31,8 @@ test('disallow job names outside the workspace', () => {
 test('reject Windows device aliases regardless of platform', () => {
   for (const id of ['CON', 'AUX', 'prn', 'Nul', 'com1', 'LPT9']) assert.throws(() => jobId(id), /reserved/);
 });
+
+test('enforce maximum job name length', () => {
+  assert.equal(jobId('a'.repeat(64)).length, 64);
+  assert.throws(() => jobId('a'.repeat(65)), /job ID/);
+});
