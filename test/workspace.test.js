@@ -21,3 +21,9 @@ const names = ['one.json', 'two.json'];
 test('normalize case for portable job keys', () => {
   assert.equal(jobId('Job_22-A'), 'job_22-a');
 });
+
+test('disallow job names outside the workspace', () => {
+  for (const id of ['.', '..', 'a/b', 'a\\b', 'C:foo', '/root', 'a b', 'a\nb', '--help']) {
+    assert.throws(() => jobId(id), /job ID/);
+  }
+});
