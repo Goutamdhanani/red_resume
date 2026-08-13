@@ -27,3 +27,7 @@ test('disallow job names outside the workspace', () => {
     assert.throws(() => jobId(id), /job ID/);
   }
 });
+
+test('reject Windows device aliases regardless of platform', () => {
+  for (const id of ['CON', 'AUX', 'prn', 'Nul', 'com1', 'LPT9']) assert.throws(() => jobId(id), /reserved/);
+});
