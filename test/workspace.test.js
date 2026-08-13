@@ -36,3 +36,7 @@ test('enforce maximum job name length', () => {
   assert.equal(jobId('a'.repeat(64)).length, 64);
   assert.throws(() => jobId('a'.repeat(65)), /job ID/);
 });
+
+test('reject non-string job names', () => {
+  for (const id of [false, undefined, 2, ['a'], {}]) assert.throws(() => jobId(id), /job ID/);
+});
