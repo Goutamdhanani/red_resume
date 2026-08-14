@@ -48,3 +48,8 @@ test('decode a UTF-8 byte order mark from an editor', () => {
 test('identify a malformed file without echoing contents', () => {
   assert.throws(() => parseJson('not json', 'Profile'), { message: 'Profile must be valid JSON.' });
 });
+
+test('start a clean workspace with just the bundled sample', async t => {
+  const store = await setup(t);
+  assert.deepEqual(await store.list(), { jobs: [], sources: ['sample'] });
+});
