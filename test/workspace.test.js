@@ -40,3 +40,7 @@ test('enforce maximum job name length', () => {
 test('reject non-string job names', () => {
   for (const id of [false, undefined, 2, ['a'], {}]) assert.throws(() => jobId(id), /job ID/);
 });
+
+test('decode a UTF-8 byte order mark from an editor', () => {
+  assert.deepEqual(parseJson('\uFEFF{"name":"A"}', 'File'), { name: 'A' });
+});
