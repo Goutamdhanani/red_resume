@@ -44,3 +44,7 @@ test('reject non-string job names', () => {
 test('decode a UTF-8 byte order mark from an editor', () => {
   assert.deepEqual(parseJson('\uFEFF{"name":"A"}', 'File'), { name: 'A' });
 });
+
+test('identify a malformed file without echoing contents', () => {
+  assert.throws(() => parseJson('not json', 'Profile'), { message: 'Profile must be valid JSON.' });
+});
