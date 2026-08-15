@@ -53,3 +53,8 @@ test('start a clean workspace with just the bundled sample', async t => {
   const store = await setup(t);
   assert.deepEqual(await store.list(), { jobs: [], sources: ['sample'] });
 });
+
+test('require saved files before selecting the current source', async t => {
+  const store = await setup(t);
+  await assert.rejects(store.loadSource(), { status: 404 });
+});
