@@ -58,3 +58,8 @@ test('require saved files before selecting the current source', async t => {
   const store = await setup(t);
   await assert.rejects(store.loadSource(), { status: 404 });
 });
+
+test('restrict the source selector to known pairs', async t => {
+  const store = await setup(t);
+  await assert.rejects(store.loadSource('archive'), { status: 400 });
+});
