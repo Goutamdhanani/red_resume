@@ -63,3 +63,9 @@ test('restrict the source selector to known pairs', async t => {
   const store = await setup(t);
   await assert.rejects(store.loadSource('archive'), { status: 400 });
 });
+
+test('persist the validated pair across restarts', async t => {
+  const store = await setup(t);
+  const loaded = await store.saveSource(base, profile, names);
+  assert.deepEqual(await workspace(store.folder).loadSource(), loaded);
+});
