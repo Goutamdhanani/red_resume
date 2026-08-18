@@ -69,3 +69,10 @@ test('persist the validated pair across restarts', async t => {
   const loaded = await store.saveSource(base, profile, names);
   assert.deepEqual(await workspace(store.folder).loadSource(), loaded);
 });
+
+test('keep a working pair when a new upload is invalid', async t => {
+  const store = await setup(t);
+  const loaded = await store.saveSource(base, profile, names);
+  await assert.rejects(store.saveSource({}, profile, names));
+  assert.equal((await store.loadSource()).id, loaded.id);
+});
