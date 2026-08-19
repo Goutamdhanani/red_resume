@@ -76,3 +76,8 @@ test('keep a working pair when a new upload is invalid', async t => {
   await assert.rejects(store.saveSource({}, profile, names));
   assert.equal((await store.loadSource()).id, loaded.id);
 });
+
+test('validate both displayed file names', async t => {
+  const store = await setup(t);
+  await assert.rejects(store.saveSource(base, profile, ['x']), /names/);
+});
