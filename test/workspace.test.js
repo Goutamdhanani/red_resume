@@ -89,3 +89,9 @@ test('keep recovered inputs separate from uploads', async t => {
   assert.equal((await store.loadSource('restored')).resume.name, base.name);
   assert.equal((await store.loadSource()).resume.name, 'New');
 });
+
+test('prevent overwriting an existing recovery', async t => {
+  const store = await setup(t);
+  await store.saveSource(base, profile, names, true);
+  await assert.rejects(store.saveSource(base, profile, names, true), { code: 'EEXIST' });
+});
