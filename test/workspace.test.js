@@ -81,3 +81,11 @@ test('validate both displayed file names', async t => {
   const store = await setup(t);
   await assert.rejects(store.saveSource(base, profile, ['x']), /names/);
 });
+
+test('keep recovered inputs separate from uploads', async t => {
+  const store = await setup(t);
+  await store.saveSource(base, profile, names, true);
+  await store.saveSource({ ...base, name: 'New' }, profile, names);
+  assert.equal((await store.loadSource('restored')).resume.name, base.name);
+  assert.equal((await store.loadSource()).resume.name, 'New');
+});
