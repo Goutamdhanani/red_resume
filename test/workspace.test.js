@@ -124,3 +124,8 @@ test('leave no temporary files after a failed exclusive write', async t => {
   assert.deepEqual(await fs.readdir(store.folder), ['input.json']);
   assert.deepEqual(await read(file), base);
 });
+
+test('report missing jobs before generating', async t => {
+  const store = await setup(t);
+  await assert.rejects(store.generate('ghost', 'sample'), { status: 404 });
+});
