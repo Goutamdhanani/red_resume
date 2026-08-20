@@ -101,3 +101,10 @@ test('reuse unchanged job text when navigating back', async t => {
   const job = await store.createJob('abc', 'Git');
   assert.deepEqual(await store.createJob('ABC', '  Git '), job);
 });
+
+test('protect an existing posting from a conflicting save', async t => {
+  const store = await setup(t);
+  await store.createJob('abc', 'Git');
+  await assert.rejects(store.createJob('ABC', 'SQL'), { status: 409 });
+  assert.equal((await store.getJob('abc')).jd_text, 'Git');
+});
