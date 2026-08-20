@@ -115,3 +115,12 @@ test('publish only one of two simultaneous conflicting jobs', async t => {
   assert.equal(attempts.filter(r => r.status === 'fulfilled').length, 1);
   assert.equal(attempts.find(r => r.status === 'rejected').reason.status, 409);
 });
+
+test('leave no temporary files after a failed exclusive write', async t => {
+  const store = await setup(t);
+  const file = path.join(store.folder, 'input.json');
+  await write(file, base);
+  await assert.rejects(write(file, profile, true));
+  assert.deepEqual(await fs.readdir(store.folder), ['input.json']);
+  assert.deepEqual(await read(file), base);
+});
