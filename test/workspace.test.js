@@ -108,3 +108,10 @@ test('protect an existing posting from a conflicting save', async t => {
   await assert.rejects(store.createJob('ABC', 'SQL'), { status: 409 });
   assert.equal((await store.getJob('abc')).jd_text, 'Git');
 });
+
+test('publish only one of two simultaneous conflicting jobs', async t => {
+  const store = await setup(t);
+  const attempts = await Promise.allSettled(['Git', 'Docker'].map(term => store.createJob('same', term)));
+  assert.equal(attempts.filter(r => r.status === 'fulfilled').length, 1);
+  assert.equal(attempts.find(r => r.status === 'rejected').reason.status, 409);
+});
