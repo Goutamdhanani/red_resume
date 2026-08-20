@@ -95,3 +95,9 @@ test('prevent overwriting an existing recovery', async t => {
   await store.saveSource(base, profile, names, true);
   await assert.rejects(store.saveSource(base, profile, names, true), { code: 'EEXIST' });
 });
+
+test('reuse unchanged job text when navigating back', async t => {
+  const store = await setup(t);
+  const job = await store.createJob('abc', 'Git');
+  assert.deepEqual(await store.createJob('ABC', '  Git '), job);
+});
