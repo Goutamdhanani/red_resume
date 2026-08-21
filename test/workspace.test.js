@@ -129,3 +129,11 @@ test('report missing jobs before generating', async t => {
   const store = await setup(t);
   await assert.rejects(store.generate('ghost', 'sample'), { status: 404 });
 });
+
+test('detect uploads that changed in another window', async t => {
+  const store = await setup(t);
+  await store.createJob('test', 'React');
+  const old = await store.saveSource(base, profile, names);
+  await store.saveSource(base, profile, names);
+  await assert.rejects(store.generate('test', 'current', old.id), { status: 409 });
+});
