@@ -137,3 +137,10 @@ test('detect uploads that changed in another window', async t => {
   await store.saveSource(base, profile, names);
   await assert.rejects(store.generate('test', 'current', old.id), { status: 409 });
 });
+
+test('preview without creating an export', async t => {
+  const store = await setup(t);
+  await store.createJob('design', 'Figma');
+  await store.preview('design', 'sample');
+  await assert.rejects(store.result('design'), { status: 404 });
+});
