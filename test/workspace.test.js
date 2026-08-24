@@ -144,3 +144,11 @@ test('preview without creating an export', async t => {
   await store.preview('design', 'sample');
   await assert.rejects(store.result('design'), { status: 404 });
 });
+
+test('score the reviewed summary rather than a previous draft', async t => {
+  const store = await setup(t);
+  await store.createJob('design', 'Figma');
+  const saved = await store.generate('design', 'sample', 'sample', 'Figma designer');
+  assert.equal(saved.score.overall_score, 100);
+  assert.equal(saved.resume.summary, 'Figma designer');
+});
