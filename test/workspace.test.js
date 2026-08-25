@@ -152,3 +152,12 @@ test('score the reviewed summary rather than a previous draft', async t => {
   assert.equal(saved.score.overall_score, 100);
   assert.equal(saved.resume.summary, 'Figma designer');
 });
+
+test('exclude a removed summary from the next run', async t => {
+  const store = await setup(t);
+  await store.createJob('design', 'Figma');
+  await store.generate('design', 'sample', 'sample', 'Figma');
+  const saved = await store.generate('design', 'sample', 'sample', '');
+  assert.equal(saved.resume.summary, '');
+  assert.equal(saved.score.overall_score, 0);
+});
