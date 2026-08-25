@@ -161,3 +161,9 @@ test('exclude a removed summary from the next run', async t => {
   assert.equal(saved.resume.summary, '');
   assert.equal(saved.score.overall_score, 0);
 });
+
+test('bound user edits before writing an export', async t => {
+  const store = await setup(t);
+  await store.createJob('role', 'React');
+  await assert.rejects(store.generate('role', 'sample', 'sample', 'x'.repeat(4001)), /4,000/);
+});
