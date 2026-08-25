@@ -176,3 +176,11 @@ test('pin downloads to the requested snapshot after regenerating', async t => {
   assert.deepEqual(await store.result('role', first.run_id), first);
   assert.deepEqual(await store.result('role'), last);
 });
+
+test('reject a resume version associated with another job', async t => {
+  const store = await setup(t);
+  await store.createJob('a', 'TypeScript');
+  await store.createJob('b', 'Rust');
+  const saved = await store.generate('a', 'sample');
+  await assert.rejects(store.result('b', saved.run_id), { status: 404 });
+});
