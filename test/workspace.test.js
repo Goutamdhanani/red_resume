@@ -167,3 +167,12 @@ test('bound user edits before writing an export', async t => {
   await store.createJob('role', 'React');
   await assert.rejects(store.generate('role', 'sample', 'sample', 'x'.repeat(4001)), /4,000/);
 });
+
+test('pin downloads to the requested snapshot after regenerating', async t => {
+  const store = await setup(t);
+  await store.createJob('role', 'React');
+  const first = await store.generate('role', 'sample');
+  const last = await store.generate('role', 'sample', 'sample', 'Changed');
+  assert.deepEqual(await store.result('role', first.run_id), first);
+  assert.deepEqual(await store.result('role'), last);
+});
