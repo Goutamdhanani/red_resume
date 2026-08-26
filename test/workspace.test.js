@@ -184,3 +184,8 @@ test('reject a resume version associated with another job', async t => {
   const saved = await store.generate('a', 'sample');
   await assert.rejects(store.result('b', saved.run_id), { status: 404 });
 });
+
+test('validate a supplied run ID before reading data', async t => {
+  const store = await setup(t);
+  await assert.rejects(store.result('a', '../foo'), { status: 400 });
+});
