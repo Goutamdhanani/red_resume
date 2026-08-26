@@ -189,3 +189,12 @@ test('validate a supplied run ID before reading data', async t => {
   const store = await setup(t);
   await assert.rejects(store.result('a', '../foo'), { status: 400 });
 });
+
+test('keep parallel job scores separate', async t => {
+  const store = await setup(t);
+  await store.createJob('a', 'React');
+  await store.createJob('b', 'Rust');
+  await Promise.all(['a', 'b'].map(id => store.generate(id, 'sample')));
+  assert.equal((await store.result('a')).score.overall_score, 100);
+  assert.equal((await store.result('b')).score.overall_score, 0);
+});
