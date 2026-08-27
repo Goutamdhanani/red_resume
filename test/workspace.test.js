@@ -198,3 +198,13 @@ test('keep parallel job scores separate', async t => {
   assert.equal((await store.result('a')).score.overall_score, 100);
   assert.equal((await store.result('b')).score.overall_score, 0);
 });
+
+test('list the latest export without exposing contact data', async t => {
+  const store = await setup(t);
+  await store.createJob('a', 'Title: Developer\nReact');
+  const run = await store.generate('a', 'sample');
+  const [item] = (await store.list()).jobs;
+  assert.equal(item.run_id, run.run_id);
+  assert.equal(item.title, 'Developer');
+  assert.ok(!JSON.stringify(item).includes('john.doe'));
+});
