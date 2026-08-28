@@ -218,3 +218,20 @@ test('read a downloaded document without losing printable sections', async t => 
 test('convert saved job markup to readable text', () => {
   assert.equal(jobText({ 'jd_source.txt': '<p>React &amp; Git</p>' }), 'React & Git');
 });
+
+test('import a private prototype without executing scripts or copying credentials', async t => {
+  const store = await setup(t);
+  const root = path.join(store.folder, 'prototype');
+  await write(path.join(root, 'resumes/base/resume_base.json'), base);
+  await write(path.join(root, 'profiles/resume_profile.json'), profile);
+  await write(path.join(root, 'resumes/compiled/resume_final.json'), base);
+  await write(path.join(root, 'jobs/example/ats_score.json'), { overall_score: 100 });
+  await fs.writeFile(path.join(root, 'jobs/example/jd_clean.txt'), 'TypeScript');
+  await fs.writeFile(path.join(root, 'jobs/example/.env'), 'IGNORE');
+  const counts = await importPrototype(root, store);
+  assert.deepEqual(counts, { jobs: 1, exports: 1 });
+  const archived = await fs.readdir(path.join(store.folder, 'archive/jobs/example'));
+  assert.deepEqual(archived.sort(), ['ats_score.json', 'jd_clean.txt']);
+  assert.equal((await store.generate('example', 'restored')).score.overall_score, 0);
+  await assert.rejects(importPrototype(root, store), { code: 'EEXIST' });
+});
