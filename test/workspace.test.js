@@ -214,3 +214,7 @@ test('read a downloaded document without losing printable sections', async t => 
   const { resume } = await store.loadSource('sample');
   assert.deepEqual(merge(resume, { summary: '' }).resume, resume);
 });
+
+test('convert saved job markup to readable text', () => {
+  assert.equal(jobText({ 'jd_source.txt': '<p>React &amp; Git</p>' }), 'React & Git');
+});
