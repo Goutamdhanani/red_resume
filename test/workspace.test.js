@@ -208,3 +208,9 @@ test('list the latest export without exposing contact data', async t => {
   assert.equal(item.title, 'Developer');
   assert.ok(!JSON.stringify(item).includes('john.doe'));
 });
+
+test('read a downloaded document without losing printable sections', async t => {
+  const store = await setup(t);
+  const { resume } = await store.loadSource('sample');
+  assert.deepEqual(merge(resume, { summary: '' }).resume, resume);
+});
