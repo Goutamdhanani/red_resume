@@ -32,6 +32,7 @@ function createApp({ store = workspace(), model = process.env.RESUME_MODEL, requ
     }).catch(next);
 
   api.get('/health', route(() => ({ message: 'Server is running' })));
+  api.get('/state', route(async () => ({ ...await store.list(), model: model || null })));
 
   app.use('/api', api);
   app.use(api);
