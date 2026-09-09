@@ -33,6 +33,11 @@ function createApp({ store = workspace(), model = process.env.RESUME_MODEL, requ
 
   api.get('/health', route(() => ({ message: 'Server is running' })));
   api.get('/state', route(async () => ({ ...await store.list(), model: model || null })));
+  api.post('/resume/load', route(async ({ source, base, profile, names }) => {
+    const loaded = source ? await store.loadSource(source)
+      : await store.saveSource(base, profile, names || ['resume_base.json', 'resume_profile.json']);
+    return { source: source || 'current', source_id: loaded.id, names: loaded.names, resume: loaded.resume };
+  }));
 
   app.use('/api', api);
   app.use(api);
