@@ -38,6 +38,10 @@ function createApp({ store = workspace(), model = process.env.RESUME_MODEL, requ
       : await store.saveSource(base, profile, names || ['resume_base.json', 'resume_profile.json']);
     return { source: source || 'current', source_id: loaded.id, names: loaded.names, resume: loaded.resume };
   }));
+  api.post('/job/create', route(async ({ job_id, jd_text }) => {
+    const job = await store.createJob(job_id, jd_text);
+    return { ...job, skills_detected: job.features.skills.length };
+  }));
 
   app.use('/api', api);
   app.use(api);
