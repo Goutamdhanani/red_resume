@@ -43,6 +43,7 @@ function createApp({ store = workspace(), model = process.env.RESUME_MODEL, requ
     return { ...job, skills_detected: job.features.skills.length };
   }));
   api.get('/job', route(({ job_id }) => store.getJob(job_id)));
+  api.post('/resume/preview', route(({ job_id, source, source_id }) => store.preview(job_id, source, source_id)));
 
   app.use('/api', api);
   app.use(api);
