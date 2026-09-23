@@ -49,6 +49,10 @@ function createApp({ store = workspace(), model = process.env.RESUME_MODEL, requ
     const matched = score(resume, job.features).matched_keywords;
     return { suggestion: await suggest(resume, matched, model, request) };
   }));
+  api.post('/resume/generate', route(({ job_id, source, source_id, summary, rewrite_summary }) => {
+    check(!rewrite_summary, 'Request a suggestion first and review it before generating.');
+    return store.generate(job_id, source, source_id, summary);
+  }));
 
   app.use('/api', api);
   app.use(api);
