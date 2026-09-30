@@ -53,6 +53,7 @@ function createApp({ store = workspace(), model = process.env.RESUME_MODEL, requ
     check(!rewrite_summary, 'Request a suggestion first and review it before generating.');
     return store.generate(job_id, source, source_id, summary);
   }));
+  api.get('/resume/result', route(({ job_id, run_id }) => store.result(job_id, run_id)));
 
   app.use('/api', api);
   app.use(api);
