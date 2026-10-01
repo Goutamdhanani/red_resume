@@ -54,6 +54,10 @@ function createApp({ store = workspace(), model = process.env.RESUME_MODEL, requ
     return store.generate(job_id, source, source_id, summary);
   }));
   api.get('/resume/result', route(({ job_id, run_id }) => store.result(job_id, run_id)));
+  api.post('/ats/score', route(async ({ job_id, run_id }) => {
+    const result = await store.result(job_id, run_id);
+    return { job_id: result.job_id, run_id: result.run_id, ...result.score };
+  }));
 
   app.use('/api', api);
   app.use(api);
