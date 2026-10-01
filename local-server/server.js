@@ -58,6 +58,12 @@ function createApp({ store = workspace(), model = process.env.RESUME_MODEL, requ
     const result = await store.result(job_id, run_id);
     return { job_id: result.job_id, run_id: result.run_id, ...result.score };
   }));
+  api.get('/resume/open', route(async ({ job_id, run_id, type }, res) => {
+    check(['pdf', 'json'].includes(type), 'Choose PDF or JSON.');
+    const result = await store.result(job_id, run_id);
+    const file = type === 'pdf' ? await renderPdf(result.resume) : JSON.stringify(result.resume, null, 2);
+    res.attachment('resume-' + result.job_id + '.' + type).send(file);
+  }));
 
   app.use('/api', api);
   app.use(api);
