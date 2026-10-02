@@ -1,0 +1,35 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const os = require('node:os');
+const { once } = require('node:events');
+const { createApp } = require('../local-server/server');
+const { workspace } = require('../local-server/lib/store');
+const { suggest } = require('../local-server/lib/summary');
+const { renderPdf } = require('../local-server/lib/pdf');
+
+async function setup(t, options = {}) {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'resume-api-'));
+  const store = workspace(root);
+  const server = createApp({ store, model: '', ...options }).listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  t.after(async () => {
+    server.close();
+    await fs.rm(root, { recursive: true, force: true });
+  });
+  const url = 'http://127.0.0.1:' + server.address().port;
+  const get = (route, options) => fetch(url + route, options);
+  const post = (route, body) => get('/api/' + route, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Origin: url },
+    body: JSON.stringify(body),
+  });
+  return { store, get, post };
+}
+
+const sample = { job_id: 'dev', source: 'sample', source_id: 'sample' };
+
+test('respond to the original health route', async t => {
+  const { get } = await setup(t);
+  assert.equal((await (await get('/health')).json()).ok, true);
+});
