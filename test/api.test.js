@@ -33,3 +33,10 @@ test('respond to the original health route', async t => {
   const { get } = await setup(t);
   assert.equal((await (await get('/health')).json()).ok, true);
 });
+
+test('disable caching of private responses', async t => {
+  const { get } = await setup(t);
+  const response = await get('/api/state');
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.equal(response.headers.get('cross-origin-resource-policy'), 'same-origin');
+});
