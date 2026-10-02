@@ -45,3 +45,9 @@ test('block browser requests from unrelated origins', async t => {
   const { get } = await setup(t);
   assert.equal((await get('/api/state', { headers: { Origin: 'https://example.org' } })).status, 403);
 });
+
+test('require JSON for writes', async t => {
+  const { get } = await setup(t);
+  const response = await get('/api/job/create', { method: 'POST', body: 'text' });
+  assert.equal(response.status, 415);
+});
