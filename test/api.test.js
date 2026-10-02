@@ -40,3 +40,8 @@ test('disable caching of private responses', async t => {
   assert.equal(response.headers.get('cache-control'), 'no-store');
   assert.equal(response.headers.get('cross-origin-resource-policy'), 'same-origin');
 });
+
+test('block browser requests from unrelated origins', async t => {
+  const { get } = await setup(t);
+  assert.equal((await get('/api/state', { headers: { Origin: 'https://example.org' } })).status, 403);
+});
