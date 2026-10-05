@@ -51,3 +51,12 @@ test('require JSON for writes', async t => {
   const response = await get('/api/job/create', { method: 'POST', body: 'text' });
   assert.equal(response.status, 415);
 });
+
+test('return a structured error for broken JSON', async t => {
+  const { get } = await setup(t);
+  const response = await get('/api/resume/load', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{',
+  });
+  assert.equal(response.status, 400);
+  assert.equal((await response.json()).ok, false);
+});
