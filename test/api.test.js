@@ -60,3 +60,9 @@ test('return a structured error for broken JSON', async t => {
   assert.equal(response.status, 400);
   assert.equal((await response.json()).ok, false);
 });
+
+test('load JSON content without accepting local paths', async t => {
+  const { post } = await setup(t);
+  const response = await post('resume/load', { resume_base_path: 'base.json', resume_profile_path: 'profile.json' });
+  assert.equal(response.status, 400);
+});
