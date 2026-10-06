@@ -78,3 +78,10 @@ test('upload a base and profile as a single named pair', async t => {
   assert.equal(loaded.resume.summary, 'Designer');
   assert.deepEqual(loaded.names, ['one.json', 'two.json']);
 });
+
+test('return detected skills with a newly saved job', async t => {
+  const { post } = await setup(t);
+  const saved = await (await post('job/create', { job_id: 'dev', jd_text: 'Python and Git' })).json();
+  assert.equal(saved.skills_detected, 2);
+  assert.deepEqual(saved.features.skills, ['Python', 'Git']);
+});
