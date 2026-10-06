@@ -66,3 +66,15 @@ test('load JSON content without accepting local paths', async t => {
   const response = await post('resume/load', { resume_base_path: 'base.json', resume_profile_path: 'profile.json' });
   assert.equal(response.status, 400);
 });
+
+test('upload a base and profile as a single named pair', async t => {
+  const { post } = await setup(t);
+  const response = await post('resume/load', {
+    base: { name: 'Jess', skills: ['React'] }, profile: { summary: 'Designer' },
+    names: ['one.json', 'two.json'],
+  });
+  const loaded = await response.json();
+  assert.equal(loaded.source, 'current');
+  assert.equal(loaded.resume.summary, 'Designer');
+  assert.deepEqual(loaded.names, ['one.json', 'two.json']);
+});
