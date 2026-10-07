@@ -85,3 +85,9 @@ test('return detected skills with a newly saved job', async t => {
   assert.equal(saved.skills_detected, 2);
   assert.deepEqual(saved.features.skills, ['Python', 'Git']);
 });
+
+test('reopen a saved posting through its job ID', async t => {
+  const { get, store } = await setup(t);
+  const job = await store.createJob('dev', 'React');
+  assert.equal((await (await get('/api/job?job_id=dev')).json()).jd_text, job.jd_text);
+});
