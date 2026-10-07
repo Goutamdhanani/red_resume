@@ -91,3 +91,9 @@ test('reopen a saved posting through its job ID', async t => {
   const job = await store.createJob('dev', 'React');
   assert.equal((await (await get('/api/job?job_id=dev')).json()).jd_text, job.jd_text);
 });
+
+test('return a conflict when the job ID already names a different role', async t => {
+  const { post, store } = await setup(t);
+  await store.createJob('dev', 'React');
+  assert.equal((await post('job/create', { job_id: 'dev', jd_text: 'Clojure' })).status, 409);
+});
