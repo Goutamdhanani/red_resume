@@ -129,3 +129,8 @@ test('preserve the source identity when reopening an export', async t => {
   assert.equal(saved.source_id, 'sample');
   assert.deepEqual(saved.resume, output.resume);
 });
+
+test('reject unknown download formats', async t => {
+  const { get } = await setup(t);
+  assert.equal((await get('/api/resume/open?type=exe&job_id=dev')).status, 400);
+});
