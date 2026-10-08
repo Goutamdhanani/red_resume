@@ -120,3 +120,12 @@ test('use the same score for generation and subsequent analysis', async t => {
   assert.equal(output.score.overall_score, score.overall_score);
   assert.deepEqual(score.missing_keywords, ['Docker']);
 });
+
+test('preserve the source identity when reopening an export', async t => {
+  const { get, store } = await setup(t);
+  await store.createJob('dev', 'Git');
+  const output = await store.generate('dev', 'sample');
+  const saved = await (await get('/api/resume/result?job_id=dev&run_id=' + output.run_id)).json();
+  assert.equal(saved.source_id, 'sample');
+  assert.deepEqual(saved.resume, output.resume);
+});
