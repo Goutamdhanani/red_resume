@@ -97,3 +97,11 @@ test('return a conflict when the job ID already names a different role', async t
   await store.createJob('dev', 'React');
   assert.equal((await post('job/create', { job_id: 'dev', jd_text: 'Clojure' })).status, 409);
 });
+
+test('preview relevant skills without modifying the sample files', async t => {
+  const { post, store } = await setup(t);
+  await store.createJob('dev', 'Git');
+  const preview = await (await post('resume/preview', sample)).json();
+  assert.equal(preview.resume.skills[0], 'Git');
+  assert.equal((await store.loadSource('sample')).resume.skills[0], 'JavaScript');
+});
