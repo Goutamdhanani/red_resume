@@ -110,3 +110,13 @@ test('require a generated result before scoring', async t => {
   const { post } = await setup(t);
   assert.equal((await post('ats/score', sample)).status, 404);
 });
+
+test('use the same score for generation and subsequent analysis', async t => {
+  const { post, store } = await setup(t);
+  await store.createJob('dev', 'Docker and JavaScript');
+  const output = await (await post('resume/generate', sample)).json();
+  const score = await (await post('ats/score', { ...sample, run_id: output.run_id })).json();
+  assert.equal(score.overall_score, 50);
+  assert.equal(output.score.overall_score, score.overall_score);
+  assert.deepEqual(score.missing_keywords, ['Docker']);
+});
