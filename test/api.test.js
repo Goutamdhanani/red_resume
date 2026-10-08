@@ -105,3 +105,8 @@ test('preview relevant skills without modifying the sample files', async t => {
   assert.equal(preview.resume.skills[0], 'Git');
   assert.equal((await store.loadSource('sample')).resume.skills[0], 'JavaScript');
 });
+
+test('require a generated result before scoring', async t => {
+  const { post } = await setup(t);
+  assert.equal((await post('ats/score', sample)).status, 404);
+});
