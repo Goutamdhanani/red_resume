@@ -134,3 +134,8 @@ test('reject unknown download formats', async t => {
   const { get } = await setup(t);
   assert.equal((await get('/api/resume/open?type=exe&job_id=dev')).status, 400);
 });
+
+test('avoid a fallback download when no resume exists', async t => {
+  const { get } = await setup(t);
+  assert.equal((await get('/api/resume/open?type=json&job_id=dev')).status, 404);
+});
