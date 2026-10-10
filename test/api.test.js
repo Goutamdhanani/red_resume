@@ -148,3 +148,13 @@ test('send the exact saved resume in a JSON attachment', async t => {
   assert.match(response.headers.get('content-disposition'), /attachment.*resume-dev\.json/);
   assert.deepEqual(await response.json(), output.resume);
 });
+
+test('send an actual PDF document with an appropriate file name', async t => {
+  const { get, store } = await setup(t);
+  await store.createJob('dev', 'Git');
+  await store.generate('dev', 'sample');
+  const response = await get('/api/resume/open?type=pdf&job_id=dev');
+  assert.match(response.headers.get('content-type'), /application\/pdf/);
+  assert.match(response.headers.get('content-disposition'), /attachment.*resume-dev\.pdf/);
+  assert.equal(Buffer.from(await response.arrayBuffer()).subarray(0, 5).toString(), '%PDF-');
+});
