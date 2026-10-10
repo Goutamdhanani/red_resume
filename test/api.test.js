@@ -139,3 +139,12 @@ test('avoid a fallback download when no resume exists', async t => {
   const { get } = await setup(t);
   assert.equal((await get('/api/resume/open?type=json&job_id=dev')).status, 404);
 });
+
+test('send the exact saved resume in a JSON attachment', async t => {
+  const { get, store } = await setup(t);
+  await store.createJob('dev', 'Git');
+  const output = await store.generate('dev', 'sample');
+  const response = await get('/api/resume/open?type=json&job_id=dev');
+  assert.match(response.headers.get('content-disposition'), /attachment.*resume-dev\.json/);
+  assert.deepEqual(await response.json(), output.resume);
+});
