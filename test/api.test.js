@@ -168,3 +168,9 @@ test('paginate longer resumes with embedded fonts', async t => {
   assert.ok(data.match(/\/Type \/Page\b/g).length > 1);
   assert.match(data, /\/FontFile2/);
 });
+
+test('keep archived inputs outside the static directory', async t => {
+  const { get, store } = await setup(t);
+  await store.saveSource({ name: 'Lee' }, { summary: 'Private' }, ['a', 'b']);
+  assert.equal((await get('/.resume-data/current.json')).status, 404);
+});
