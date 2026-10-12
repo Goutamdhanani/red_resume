@@ -158,3 +158,13 @@ test('send an actual PDF document with an appropriate file name', async t => {
   assert.match(response.headers.get('content-disposition'), /attachment.*resume-dev\.pdf/);
   assert.equal(Buffer.from(await response.arrayBuffer()).subarray(0, 5).toString(), '%PDF-');
 });
+
+test('paginate longer resumes with embedded fonts', async t => {
+  const { store } = await setup(t);
+  const { resume } = await store.loadSource('sample');
+  resume.name = 'Zoë García';
+  resume.summary = 'Designed scalable services for international customers. '.repeat(200);
+  const data = (await renderPdf(resume)).toString('latin1');
+  assert.ok(data.match(/\/Type \/Page\b/g).length > 1);
+  assert.match(data, /\/FontFile2/);
+});
