@@ -174,3 +174,9 @@ test('keep archived inputs outside the static directory', async t => {
   await store.saveSource({ name: 'Lee' }, { summary: 'Private' }, ['a', 'b']);
   assert.equal((await get('/.resume-data/current.json')).status, 404);
 });
+
+test('make model-based drafting opt-in', async t => {
+  const { post, store } = await setup(t);
+  await store.createJob('dev', 'Python');
+  assert.equal((await post('resume/suggest', sample)).status, 409);
+});
