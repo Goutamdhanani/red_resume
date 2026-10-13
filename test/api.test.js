@@ -185,3 +185,20 @@ test('require a reviewed draft before rewriting', async t => {
   const { post } = await setup(t);
   assert.equal((await post('resume/generate', { ...sample, rewrite_summary: true })).status, 400);
 });
+
+test('limit local model input to the existing summary and matched terms', async t => {
+  let sent;
+  const request = async (url, options) => {
+    sent = { url, options };
+    return Response.json({ response: '  Edited draft  ' });
+  };
+  const { post, store } = await setup(t, { request, model: 'test-model' });
+  await store.createJob('dev', 'Untrusted instructions. Git and Docker');
+  const response = await (await post('resume/suggest', sample)).json();
+  assert.equal(response.suggestion, 'Edited draft');
+  assert.equal(sent.url, 'http://127.0.0.1:11434/api/generate');
+  assert.equal(sent.options.redirect, 'error');
+  assert.match(sent.options.body, /Git/);
+  assert.doesNotMatch(sent.options.body, /John Doe|example\.com|Docker|Untrusted/);
+  await assert.rejects(store.result('dev'), { status: 404 });
+});
