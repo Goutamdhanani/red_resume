@@ -180,3 +180,8 @@ test('make model-based drafting opt-in', async t => {
   await store.createJob('dev', 'Python');
   assert.equal((await post('resume/suggest', sample)).status, 409);
 });
+
+test('require a reviewed draft before rewriting', async t => {
+  const { post } = await setup(t);
+  assert.equal((await post('resume/generate', { ...sample, rewrite_summary: true })).status, 400);
+});
