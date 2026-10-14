@@ -202,3 +202,7 @@ test('limit local model input to the existing summary and matched terms', async 
   assert.doesNotMatch(sent.options.body, /John Doe|example\.com|Docker|Untrusted/);
   await assert.rejects(store.result('dev'), { status: 404 });
 });
+
+test('skip drafting when no current summary exists', async () => {
+  await assert.rejects(suggest({ summary: '' }, [], 'test'), { status: 400 });
+});
