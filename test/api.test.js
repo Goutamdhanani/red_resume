@@ -206,3 +206,8 @@ test('limit local model input to the existing summary and matched terms', async 
 test('skip drafting when no current summary exists', async () => {
   await assert.rejects(suggest({ summary: '' }, [], 'test'), { status: 400 });
 });
+
+test('surface a local model error without returning placeholder text', async () => {
+  const request = async () => new Response(null, { status: 503 });
+  await assert.rejects(suggest({ summary: 'Text' }, [], 'test', request), { status: 502 });
+});
