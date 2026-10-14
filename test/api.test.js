@@ -211,3 +211,8 @@ test('surface a local model error without returning placeholder text', async () 
   const request = async () => new Response(null, { status: 503 });
   await assert.rejects(suggest({ summary: 'Text' }, [], 'test', request), { status: 502 });
 });
+
+test('reject a blank model completion', async () => {
+  const request = async () => Response.json({ response: '  ' });
+  await assert.rejects(suggest({ summary: 'Text' }, [], 'test', request), { status: 502 });
+});
