@@ -22,3 +22,18 @@ async function ensureJob(store, id) {
   });
   return store.createJob(id, description);
 }
+
+async function save(store, id, name, data) {
+  const file = path.join(store.folder, 'compiled', jobId(id), name + '.json');
+  await write(file, data);
+  return file;
+}
+
+function run(action) {
+  action(process.argv[2]).then(file => console.log('Saved', file)).catch(error => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = { context, ensureJob, save, run };
