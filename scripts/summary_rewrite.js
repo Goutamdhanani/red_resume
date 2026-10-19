@@ -1,51 +1,15 @@
-// Placeholder for summary rewrite script
-// This script should use AI to rewrite the professional summary
+const { context, ensureJob, save, run } = require('./cli');
+const { suggest } = require('../local-server/lib/summary');
+const { score } = require('../local-server/lib/match');
 
-const fs = require('fs').promises;
-const path = require('path');
-
-async function rewriteSummary(jobId) {
-  console.log(`Rewriting summary with AI for job: ${jobId}`);
-  
-  const compiledDir = path.join(__dirname, '..', 'resumes', 'compiled');
-  const atsPath = path.join(compiledDir, 'resume_ats.json');
-  
-  // Read ATS resume
-  const atsData = await fs.readFile(atsPath, 'utf8');
-  const resume = JSON.parse(atsData);
-  
-  // AI summary rewrite - implement your AI logic here
-  const rewrittenSummary = `Dynamic and results-oriented professional with extensive experience in ${jobId}. 
-Proven track record of delivering high-quality solutions and driving business success.`;
-  
-  const final = {
-    ...resume,
-    summary: rewrittenSummary,
-    summary_rewritten: true,
-    rewrite_date: new Date().toISOString()
-  };
-  
-  // Save final resume
-  await fs.writeFile(
-    path.join(compiledDir, 'resume_final.json'),
-    JSON.stringify(final, null, 2)
-  );
-  
-  console.log('✓ Summary rewritten successfully');
+async function rewriteSummary(value) {
+  const { store, source, id } = await context(value);
+  const job = await ensureJob(store, id);
+  const { resume } = await store.preview(id, source);
+  const matched = score(resume, job.features).matched_keywords;
+  const summary = await suggest(resume, matched, process.env.RESUME_MODEL);
+  return save(store, id, 'summary_draft', { original: resume.summary, suggestion: summary });
 }
 
-// Run if called directly
-if (require.main === module) {
-  const jobId = process.argv[2];
-  if (!jobId) {
-    console.error('Usage: node summary_rewrite.js <job_id>');
-    process.exit(1);
-  }
-  
-  rewriteSummary(jobId).catch(err => {
-    console.error('Error:', err.message);
-    process.exit(1);
-  });
-}
-
+if (require.main === module) run(rewriteSummary);
 module.exports = { rewriteSummary };
