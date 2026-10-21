@@ -1,65 +1,35 @@
-const BASE_URL = 'http://localhost:3333';
+async function request(path, body) {
+  let response;
+  try {
+    response = await fetch('/api/' + path, body ? {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    } : {});
+  } catch {
+    throw new Error('Cannot reach the local server. Start the app and try again.');
+  }
+  const result = await response.json().catch(() => null);
+  if (!response.ok || !result?.ok) throw new Error(result?.error || 'The local server did not respond. Try again.');
+  return result;
+}
+
+export async function readFile(file, label) {
+  if (file.size > 2 * 1024 * 1024) throw new Error(label + ' must be under 2 MB.');
+  try {
+    return JSON.parse((await file.text()).replace(/^\uFEFF/, ''));
+  } catch {
+    throw new Error(label + ' needs valid JSON. Check the selected file.');
+  }
+}
 
 export const api = {
-  loadResume: async (basePath, profilePath) => {
-    const res = await fetch(`${BASE_URL}/resume/load`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        resume_base_path: basePath,
-        resume_profile_path: profilePath
-      })
-    });
-    if (!res.ok) {
-      const error = await res.json();
-      throw new Error(error.error || 'Failed to load resume');
-    }
-    return res.json();
-  },
-
-  createJob: async (jobId, jdText) => {
-    const res = await fetch(`${BASE_URL}/job/create`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ job_id: jobId, jd_text: jdText })
-    });
-    if (!res.ok) {
-      const error = await res.json();
-      throw new Error(error.error || 'Failed to create job');
-    }
-    return res.json();
-  },
-
-  generateResume: async (jobId, rewriteSummary) => {
-    const res = await fetch(`${BASE_URL}/resume/generate`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        job_id: jobId,
-        rewrite_summary: rewriteSummary
-      })
-    });
-    if (!res.ok) {
-      const error = await res.json();
-      throw new Error(error.error || 'Failed to generate resume');
-    }
-    return res.json();
-  },
-
-  getATSScore: async (jobId) => {
-    const res = await fetch(`${BASE_URL}/ats/score`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ job_id: jobId })
-    });
-    if (!res.ok) {
-      const error = await res.json();
-      throw new Error(error.error || 'Failed to get ATS score');
-    }
-    return res.json();
-  },
-
-  openResume: async (type) => {
-    window.open(`${BASE_URL}/resume/open?type=${type}`, '_blank');
-  }
+  state: () => request('state'),
+  load: data => request('resume/load', data),
+  job: id => request('job?' + new URLSearchParams({ job_id: id })),
+  create: (job_id, jd_text) => request('job/create', { job_id, jd_text }),
+  preview: data => request('resume/preview', data),
+  suggest: data => request('resume/suggest', data),
+  generate: data => request('resume/generate', data),
+  result: (job_id, run_id) => request('resume/result?' + new URLSearchParams({ job_id, run_id })),
+  download: ({ job_id, run_id }, type) => '/api/resume/open?' + new URLSearchParams({ job_id, run_id, type }),
 };
