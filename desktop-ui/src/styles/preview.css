@@ -1,0 +1,34 @@
+aside { overflow: hidden; position: sticky; top: 20px; }
+.tools, .zoom { display: flex; align-items: center; gap: 9px; }
+.tools { font-size: 14px; font-weight: 550; padding: 13px 20px; border-bottom: 1px solid var(--edge); }
+.tools > svg { color: var(--muted); }
+.zoom { margin-left: auto; font-size: 13px; gap: 4px; color: #c3cfdd; }
+.icon { min-width: 28px; height: 28px; border-radius: 6px; font-size: 13px; padding: 0 4px; }
+.badge { font-size: 12px; padding: 2px 8px; background: #283342; color: #c0cdde; border-radius: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.canvas { background: #202935; padding: clamp(14px, 2vw, 30px); max-height: max(465px, calc(100dvh - 265px)); overflow: auto; scrollbar-color: #556274 #202935; }
+.canvas:focus-visible { outline-offset: -3px; }
+.paper {
+  width: 100%;
+  min-height: 60em;
+  background: white;
+  color: #182536;
+  padding: 7% 7.3%;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 3px 12px #0004;
+  overflow-wrap: anywhere;
+}
+.paper h2 { font-size: 2.35em; letter-spacing: -.04em; line-height: 1.15; }
+.paper strong { color: #16548b; font-size: 1.1em; font-weight: 500; }
+.contacts { font-size: .93em; line-height: 1.65; color: #465971; margin-top: .5em; }
+.paper h3 { color: #16548b; font-size: 1.18em; margin: 1.2em 0 .45em; padding-bottom: .15em; border-bottom: 1px solid #aac3dc; }
+.paper p { white-space: pre-line; }
+.paper .row { align-items: baseline; margin: 0; }
+.entry + .entry { margin-top: .6em; }
+.bold { font-weight: 700; }
+time { color: #465971; font-size: .94em; text-align: right; }
+@media (max-width: 760px) {
+  aside { position: static; }
+  .tools { padding: 12px; gap: 6px; }
+  .paper { padding: 22px 18px; }
+  .canvas { max-height: 78dvh; }
+}
