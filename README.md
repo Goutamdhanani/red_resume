@@ -53,3 +53,7 @@ The server listens on the local loopback interface. Use it on a trusted computer
 | `compiled/` | Per-job command-line output |
 
 To import an old prototype **once** into a fresh data folder, use `npm run import -- "path/to/prototype"`. It expects `resumes/base/resume_base.json` and `profiles/resume_profile.json`. It also copies recognized files in `resumes/compiled/` and `jobs/<id>/`. It leaves the originals untouched and refuses to replace an existing archive. The archived score files are historical records. Regenerating uses the new scoring logic.
+
+## Optional local summary drafts
+
+Manual editing works without AI. To enable drafting, run Ollama locally with an installed text model. Set `RESUME_MODEL` to its model name before starting the server. Choose **Draft with local AI** to send the current source summary and matched terms to the local model on port 11434. Check every line. **Restore original** undoes an unwanted draft. Contact fields, the full profile and the posting are excluded from the request. Any information typed in the summary itself is included.
