@@ -57,3 +57,21 @@ To import an old prototype **once** into a fresh data folder, use `npm run impor
 ## Optional local summary drafts
 
 Manual editing works without AI. To enable drafting, run Ollama locally with an installed text model. Set `RESUME_MODEL` to its model name before starting the server. Choose **Draft with local AI** to send the current source summary and matched terms to the local model on port 11434. Check every line. **Restore original** undoes an unwanted draft. Contact fields, the full profile and the posting are excluded from the request. Any information typed in the summary itself is included.
+
+## Local API
+
+The UI calls these routes under `/api`. The server also supports the unprefixed routes. POST bodies use JSON. Downloads require a job ID. Include the run ID to request a specific snapshot.
+
+| Method and path | Request or result |
+| --- | --- |
+| GET `/health` | Local server status |
+| GET `/state` | Available source keys, jobs and model setting |
+| POST `/resume/load` | Send `base`, `profile` and optional `names`, or choose `source` from `current`, `restored`, `sample` |
+| POST `/job/create` | Send `job_id` and `jd_text` |
+| GET `/job?job_id=...` | Saved posting and features |
+| POST `/resume/preview` | Send `job_id`, `source` and `source_id` from loading |
+| POST `/resume/suggest` | Same fields as preview, returns a draft |
+| POST `/resume/generate` | Same fields plus an optional reviewed `summary` |
+| POST `/ats/score` | Send `job_id` and optional `run_id` |
+| GET `/resume/result?job_id=...&run_id=...` | Saved résumé and score |
+| GET `/resume/open?job_id=...&run_id=...&type=pdf` | Download `pdf` or `json` |
