@@ -25,3 +25,9 @@ For development, `npm run dev` starts both processes on Windows, macOS and Linux
 3. Review the core and preferred skills. Edit the summary and verify the preview before selecting **Generate resume**.
 4. Inspect the match and expand **Where skills appear**. Add a missing skill only if you have evidence for it.
 5. Download the searchable PDF or structured JSON. **Saved jobs** lists past descriptions and the most recent export for each. Selecting a job uses the currently selected files. **Last export** opens its saved snapshot.
+
+## Input files
+
+The base supplies a name, contact details, skills, experience and education. The profile supplies a summary, achievements, certifications, projects or skills. Both must be JSON objects. The browser limits uploads to 2 MB per file. Use the example files as templates and replace their contents with your own facts.
+
+The importer also reads editor exports with `basics` and `sections`, grouped skill keywords and nested profile weights such as `{"skills":{"cloud":{"azure":0.7}}}`. Hidden sections and hidden entries are omitted. The profile's project dictionary is private inventory. Select publishable projects in the base. Exported JSON contains printable fields and can be used as a new base. It omits editor styling, images and private metadata.
