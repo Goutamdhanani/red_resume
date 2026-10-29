@@ -31,3 +31,9 @@ For development, `npm run dev` starts both processes on Windows, macOS and Linux
 The base supplies a name, contact details, skills, experience and education. The profile supplies a summary, achievements, certifications, projects or skills. Both must be JSON objects. The browser limits uploads to 2 MB per file. Use the example files as templates and replace their contents with your own facts.
 
 The importer also reads editor exports with `basics` and `sections`, grouped skill keywords and nested profile weights such as `{"skills":{"cloud":{"azure":0.7}}}`. Hidden sections and hidden entries are omitted. The profile's project dictionary is private inventory. Select publishable projects in the base. Exported JSON contains printable fields and can be used as a new base. It omits editor styling, images and private metadata.
+
+## How matching works
+
+The local [vocabulary](local-server/lib/skills.js) groups common terms and alternative spellings. The extractor treats recognizable skills as core unless marked preferred or optional. Required mentions take priority. The compiler moves relevant skills forward and can include matching skills with positive weights from your profile. Requirements alone never add a skill to the résumé.
+
+The percentage is the rounded fraction of distinct detected terms that appear in visible résumé text. Each term counts once. With no recognized skills, the percentage is unavailable. Matching is a heuristic. It can misinterpret context, miss unlisted terms or classify a preference incorrectly. It cannot predict an employer's decision.
