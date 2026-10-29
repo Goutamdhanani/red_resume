@@ -37,3 +37,19 @@ The importer also reads editor exports with `basics` and `sections`, grouped ski
 The local [vocabulary](local-server/lib/skills.js) groups common terms and alternative spellings. The extractor treats recognizable skills as core unless marked preferred or optional. Required mentions take priority. The compiler moves relevant skills forward and can include matching skills with positive weights from your profile. Requirements alone never add a skill to the résumé.
 
 The percentage is the rounded fraction of distinct detected terms that appear in visible résumé text. Each term counts once. With no recognized skills, the percentage is unavailable. Matching is a heuristic. It can misinterpret context, miss unlisted terms or classify a preference incorrectly. It cannot predict an employer's decision.
+
+## Private files and recovery
+
+The server listens on the local loopback interface. Use it on a trusted computer. By default, `.resume-data/` contains ordinary, unencrypted files excluded from Git. Set `RESUME_DATA_DIR` to choose another private directory outside the web root. Back up this directory separately from the source code.
+
+| Path inside the data directory | Contents |
+| --- | --- |
+| `restored.json` | Imported base and profile |
+| `current.json` | Most recently uploaded pair |
+| `archive/` | Original prototype inputs, saved job files and compiled résumés |
+| `jobs/` | Cleaned descriptions and extracted features |
+| `runs/` | Résumé and match snapshots indexed by run ID |
+| `latest/` | Most recent run ID for each job |
+| `compiled/` | Per-job command-line output |
+
+To import an old prototype **once** into a fresh data folder, use `npm run import -- "path/to/prototype"`. It expects `resumes/base/resume_base.json` and `profiles/resume_profile.json`. It also copies recognized files in `resumes/compiled/` and `jobs/<id>/`. It leaves the originals untouched and refuses to replace an existing archive. The archived score files are historical records. Regenerating uses the new scoring logic.
