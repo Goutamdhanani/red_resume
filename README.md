@@ -89,3 +89,7 @@ node scripts/ats_score.js cedar-developer
 ```
 
 The surface step also creates a saved result. With a local model configured, `node scripts/summary_rewrite.js cedar-developer` saves a separate suggestion for review.
+
+## Verification
+
+Run `npm test` for extraction, matching, file handling, API and PDF tests. Tests create temporary synthetic workspaces. Run `npm run build` to verify the production bundle. A browser smoke test can use the sample pair and the example posting. Confirm that Docker appears under missing skills and stays out of the exported résumé.
