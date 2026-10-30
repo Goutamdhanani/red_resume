@@ -75,3 +75,17 @@ The UI calls these routes under `/api`. The server also supports the unprefixed 
 | POST `/ats/score` | Send `job_id` and optional `run_id` |
 | GET `/resume/result?job_id=...&run_id=...` | Saved résumé and score |
 | GET `/resume/open?job_id=...&run_id=...&type=pdf` | Download `pdf` or `json` |
+
+## Command line
+
+Use a job saved in the app, or put a posting in `jobs/<id>/jd_raw.txt` and use a lowercase ID. The scripts select uploaded files first and imported files second. To use the bundled example, explicitly set `RESUME_SOURCE=sample`. For example, after saving the example job in the UI, run these commands in PowerShell.
+
+```powershell
+$env:RESUME_SOURCE = "sample"
+node scripts/jd_features.js cedar-developer
+node scripts/resume_merge.js cedar-developer
+node scripts/ats_surface.js cedar-developer
+node scripts/ats_score.js cedar-developer
+```
+
+The surface step also creates a saved result. With a local model configured, `node scripts/summary_rewrite.js cedar-developer` saves a separate suggestion for review.
