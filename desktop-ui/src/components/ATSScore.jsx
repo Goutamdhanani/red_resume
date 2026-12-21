@@ -1,199 +1,30 @@
-import React, { useState, useEffect } from 'react';
-import { Target, AlertCircle, TrendingUp, CheckCircle2 } from 'lucide-react';
-import { api } from '../services/api';
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
+import { Tags } from './ResumeGenerator';
 
-export default function ATSScore({ jobId }) {
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-  const [scoreData, setScoreData] = useState(null);
-
-  const fetchScore = async () => {
-    if (!jobId) {
-      setError('Please provide a Job ID');
-      return;
-    }
-
-    setLoading(true);
-    setError(null);
-
-    try {
-      const result = await api.getATSScore(jobId);
-      setScoreData(result);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const getScoreColor = (score) => {
-    if (score >= 80) return 'var(--color-success)';
-    if (score >= 60) return 'var(--color-warning)';
-    return 'var(--color-danger)';
-  };
-
-  return (
-    <div className="card">
-      <h2 style={{
-        fontSize: '24px',
-        fontWeight: '600',
-        marginBottom: '24px',
-        color: 'var(--text-primary)',
-        display: 'flex',
-        alignItems: 'center',
-        gap: '12px'
-      }}>
-        <Target size={28} />
-        ATS Analysis
-      </h2>
-
-      <button 
-        onClick={fetchScore}
-        className="btn-primary"
-        disabled={loading || !jobId}
-        style={{ width: '100%', padding: '14px', fontSize: '16px', marginBottom: '24px' }}
-      >
-        {loading ? (
-          <>
-            <span className="spinner" style={{ marginRight: '8px' }}></span>
-            Analyzing...
-          </>
-        ) : (
-          <>
-            <TrendingUp size={20} style={{ verticalAlign: 'middle', marginRight: '8px' }} />
-            Get ATS Score
-          </>
-        )}
-      </button>
-
-      {scoreData && (
-        <div>
-          {/* Overall Score */}
-          <div style={{
-            textAlign: 'center',
-            padding: '32px',
-            backgroundColor: 'var(--bg-primary)',
-            borderRadius: '8px',
-            marginBottom: '24px'
-          }}>
-            <div style={{
-              fontSize: '64px',
-              fontWeight: '700',
-              color: getScoreColor(scoreData.overall_score || 0),
-              lineHeight: 1
-            }}>
-              {scoreData.overall_score || 0}
-            </div>
-            <div style={{
-              fontSize: '14px',
-              color: 'var(--text-secondary)',
-              marginTop: '8px',
-              textTransform: 'uppercase',
-              letterSpacing: '1px'
-            }}>
-              Overall Score
-            </div>
-
-            {/* Progress Bar */}
-            <div style={{
-              width: '100%',
-              height: '8px',
-              backgroundColor: 'var(--bg-surface)',
-              borderRadius: '4px',
-              marginTop: '20px',
-              overflow: 'hidden'
-            }}>
-              <div style={{
-                width: `${scoreData.overall_score || 0}%`,
-                height: '100%',
-                backgroundColor: getScoreColor(scoreData.overall_score || 0),
-                transition: 'width 500ms ease'
-              }} />
-            </div>
-          </div>
-
-          {/* Missing Keywords */}
-          {scoreData.missing_keywords && scoreData.missing_keywords.length > 0 && (
-            <div>
-              <h3 style={{
-                fontSize: '18px',
-                fontWeight: '600',
-                marginBottom: '16px',
-                color: 'var(--text-primary)'
-              }}>
-                Missing Keywords ({scoreData.missing_keywords.length})
-              </h3>
-              <div style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '8px'
-              }}>
-                {scoreData.missing_keywords.map((keyword, index) => (
-                  <span
-                    key={index}
-                    style={{
-                      padding: '6px 12px',
-                      backgroundColor: 'var(--bg-primary)',
-                      border: '1px solid var(--border-color)',
-                      borderRadius: '6px',
-                      fontSize: '13px',
-                      color: 'var(--text-secondary)'
-                    }}
-                  >
-                    {keyword}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Matched Keywords */}
-          {scoreData.matched_keywords && scoreData.matched_keywords.length > 0 && (
-            <div style={{ marginTop: '24px' }}>
-              <h3 style={{
-                fontSize: '18px',
-                fontWeight: '600',
-                marginBottom: '16px',
-                color: 'var(--text-primary)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px'
-              }}>
-                <CheckCircle2 size={20} color="var(--color-success)" />
-                Matched Keywords ({scoreData.matched_keywords.length})
-              </h3>
-              <div style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '8px'
-              }}>
-                {scoreData.matched_keywords.map((keyword, index) => (
-                  <span
-                    key={index}
-                    style={{
-                      padding: '6px 12px',
-                      backgroundColor: 'rgba(63, 185, 80, 0.1)',
-                      border: '1px solid rgba(63, 185, 80, 0.3)',
-                      borderRadius: '6px',
-                      fontSize: '13px',
-                      color: 'var(--color-success)'
-                    }}
-                  >
-                    {keyword}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {error && (
-        <div className="error-message">
-          <AlertCircle size={20} />
-          <span>{error}</span>
-        </div>
-      )}
-    </div>
-  );
+export default function ATSScore({ score, next }) {
+  const { overall_score, matched_keywords: matched, missing_keywords: missing } = score;
+  return <>
+    <h1>ATS match</h1>
+    {overall_score === null ? <p className="intro">No recognized skills in this posting. A percentage isn’t available.</p> : <>
+      <div className="metric">
+        <strong>{overall_score}%</strong>
+        <span>{matched.length} of {matched.length + missing.length} skills found</span>
+      </div>
+      <progress value={overall_score} max={100} aria-label="Skill coverage" />
+      <p className="hint">{[
+        score.required_score !== null && 'Core ' + score.required_score + '%',
+        score.optional_score !== null && 'Preferred ' + score.optional_score + '%',
+      ].filter(Boolean).join(' · ')}</p>
+      {matched.length > 0 && <>
+        <h2>Matched</h2><Tags words={matched} evidence={score.evidence} tone="positive" />
+        <details><summary>Where skills appear</summary>
+          {matched.map(word => <p className="evidence" key={word}>{word} — {score.evidence[word].join(', ')}</p>)}
+        </details>
+      </>}
+      {missing.length > 0 && <><h2>Not found</h2><Tags words={missing} tone="missing" /></>}
+      <p className="hint">This estimate measures keyword coverage. Hiring systems may use different criteria.</p>
+    </>}
+    <button className="primary" onClick={next}>Continue to download <ArrowRight size={18} /></button>
+  </>;
 }

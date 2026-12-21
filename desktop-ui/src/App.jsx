@@ -1,181 +1,111 @@
-import React, { useState } from 'react';
-import { Download, FileJson, FileType } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, AlertCircle } from 'lucide-react';
 import Layout from './components/Layout';
-import FileUpload from './components/FileUpload';
+import FileUpload, { labels } from './components/FileUpload';
 import JobForm from './components/JobForm';
 import ResumeGenerator from './components/ResumeGenerator';
 import ATSScore from './components/ATSScore';
+import DownloadPanel from './components/Download';
+import Preview from './components/Preview';
 import { api } from './services/api';
 
-function App() {
-  const [currentStep, setCurrentStep] = useState('upload'); // upload, job, generate, score, download
-  const [jobId, setJobId] = useState('');
+const blank = { job_id: '', jd_text: '' };
 
-  return (
-    <Layout>
-      {/* Navigation Stepper */}
-      <div style={{
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        gap: '16px',
-        marginBottom: '40px',
-        flexWrap: 'wrap'
-      }}>
-        {[
-          { id: 'upload', label: '1. Upload Resume' },
-          { id: 'job', label: '2. Add Job' },
-          { id: 'generate', label: '3. Generate' },
-          { id: 'score', label: '4. ATS Score' },
-          { id: 'download', label: '5. Download' }
-        ].map((step) => (
-          <div
-            key={step.id}
-            onClick={() => setCurrentStep(step.id)}
-            style={{
-              padding: '10px 20px',
-              borderRadius: '6px',
-              backgroundColor: currentStep === step.id ? 'var(--accent-primary)' : 'var(--bg-surface)',
-              color: currentStep === step.id ? '#ffffff' : 'var(--text-secondary)',
-              border: `1px solid ${currentStep === step.id ? 'var(--accent-primary)' : 'var(--border-color)'}`,
-              cursor: 'pointer',
-              fontSize: '14px',
-              fontWeight: '500',
-              transition: 'all 200ms ease'
-            }}
-          >
-            {step.label}
-          </div>
-        ))}
-      </div>
+export default function App() {
+  const [state, setState] = useState({ jobs: [], sources: [] });
+  const [step, setStep] = useState(0);
+  const [input, setInput] = useState(null);
+  const [job, setJob] = useState(blank);
+  const [draft, setDraft] = useState(null);
+  const [summary, setSummary] = useState('');
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const panel = useRef(null);
+  const started = useRef(false);
 
-      {/* Content Area */}
-      <div style={{
-        maxWidth: '800px',
-        margin: '0 auto'
-      }}>
-        {currentStep === 'upload' && (
-          <FileUpload onSuccess={() => setCurrentStep('job')} />
-        )}
+  function go(index) {
+    setError('');
+    setStep(index);
+    panel.current?.focus();
+  }
 
-        {currentStep === 'job' && (
-          <JobForm onSuccess={(id) => {
-            setJobId(id);
-            setCurrentStep('generate');
-          }} />
-        )}
+  async function run(action) {
+    setError('');
+    setBusy(true);
+    try { await action(); }
+    catch (e) { setError(e.message); }
+    finally { setBusy(false); }
+  }
 
-        {currentStep === 'generate' && (
-          <ResumeGenerator 
-            jobId={jobId}
-            onSuccess={() => setCurrentStep('score')}
-          />
-        )}
+  async function load(data) {
+    const next = await api.load(data);
+    setInput(next);
+    setResult(null);
+    setDraft(null);
+    setState(await api.state());
+  }
 
-        {currentStep === 'score' && (
-          <ATSScore jobId={jobId} />
-        )}
+  function start() {
+    run(async () => {
+      const workspace = await api.state();
+      await load({ source: workspace.sources[0] });
+    });
+  }
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    start();
+  }, []);
 
-        {currentStep === 'download' && (
-          <div className="card">
-            <h2 style={{
-              fontSize: '24px',
-              fontWeight: '600',
-              marginBottom: '24px',
-              color: 'var(--text-primary)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px'
-            }}>
-              <Download size={28} />
-              Download Resume
-            </h2>
+  const params = { source: input?.source, source_id: input?.source_id, job_id: job.job_id };
 
-            <p style={{
-              color: 'var(--text-secondary)',
-              marginBottom: '24px',
-              lineHeight: 1.6
-            }}>
-              Your resume has been generated successfully. Choose how you'd like to access it:
-            </p>
+  async function open(row, saved = false) {
+    const next = await api.preview({ ...params, job_id: row.job_id });
+    const output = saved ? await api.result(row.job_id, row.run_id) : null;
+    setJob({ job_id: next.job.job_id, jd_text: next.job.jd_text });
+    setDraft(next);
+    setSummary(output && output.source_id === next.source_id ? output.resume.summary : next.resume.summary);
+    setResult(output);
+    go(saved ? 4 : 2);
+  }
 
-            <div style={{
-              display: 'grid',
-              gap: '16px'
-            }}>
-              <button
-                onClick={() => api.openResume('json')}
-                className="btn-secondary"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '12px',
-                  padding: '16px',
-                  fontSize: '16px'
-                }}
-              >
-                <FileJson size={24} />
-                Open JSON Resume
-              </button>
+  function saveJob() {
+    run(async () => {
+      const row = await api.create(job.job_id.trim(), job.jd_text);
+      setState(await api.state());
+      await open(row);
+    });
+  }
 
-              <button
-                onClick={() => api.openResume('pdf')}
-                className="btn-primary"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '12px',
-                  padding: '16px',
-                  fontSize: '16px'
-                }}
-              >
-                <FileType size={24} />
-                Open PDF Resume
-              </button>
-            </div>
+  function generate() {
+    run(async () => {
+      const output = await api.generate({ ...params, summary });
+      setResult(output);
+      go(3);
+      setState(await api.state());
+    });
+  }
 
-            <div style={{
-              marginTop: '24px',
-              padding: '16px',
-              backgroundColor: 'var(--bg-primary)',
-              borderRadius: '6px',
-              border: '1px solid var(--border-color)'
-            }}>
-              <p style={{
-                fontSize: '13px',
-                color: 'var(--text-secondary)',
-                lineHeight: 1.6
-              }}>
-                💡 <strong>Tip:</strong> Files will open in your default application.
-                JSON files can be viewed in any text editor, and PDFs will open in your PDF viewer.
-              </p>
-            </div>
-          </div>
-        )}
-      </div>
+  const visible = step >= 3 ? result.resume : step === 2 ? { ...draft.resume, summary } : input?.resume;
+  const label = step >= 3 ? job.job_id : step === 2 ? 'Draft' : labels[input?.source];
 
-      {/* Quick Navigation */}
-      {currentStep === 'score' && (
-        <div style={{
-          marginTop: '40px',
-          textAlign: 'center'
-        }}>
-          <button
-            onClick={() => setCurrentStep('download')}
-            className="btn-success"
-            style={{
-              padding: '14px 32px',
-              fontSize: '16px'
-            }}
-          >
-            Continue to Download →
-          </button>
-        </div>
-      )}
-    </Layout>
-  );
+  return <Layout step={step} go={go} jobs={state.jobs} busy={busy}
+    open={(row, saved) => run(() => open(row, saved))}>
+    <div className="panel" ref={panel} tabIndex={-1}>
+      <fieldset disabled={busy}>
+        {step > 0 && <button className="back" onClick={() => go(step - 1)}><ArrowLeft size={16} /> Back</button>}
+        {input && step === 0 && <FileUpload {...{ input, load, run }} sources={state.sources} next={() => go(1)} />}
+        {step === 1 && <JobForm job={job} change={setJob} next={saveJob} />}
+        {step === 2 && <ResumeGenerator {...{ draft, summary, generate }} edit={setSummary} model={state.model}
+          suggest={() => run(async () => setSummary((await api.suggest(params)).suggestion))} />}
+        {step === 3 && <ATSScore score={result.score} next={() => go(4)} />}
+        {step === 4 && <DownloadPanel result={result} restart={() => { setJob(blank); go(1); }} />}
+      </fieldset>
+      {busy && <p role="status">Working locally…</p>}
+      {error && <div role="alert"><AlertCircle size={18} />{error}</div>}
+      {!input && error && <button className="secondary" onClick={start}>Retry</button>}
+    </div>
+    <Preview resume={visible} label={label} />
+  </Layout>;
 }
-
-export default App;

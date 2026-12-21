@@ -1,222 +1,95 @@
-# Resume Compiler - Professional Desktop Application
+# Red Resume
 
-![Professional Dark Theme](https://img.shields.io/badge/Theme-Dark-0d1117)
-![React](https://img.shields.io/badge/React-18.2-58a6ff)
-![Node.js](https://img.shields.io/badge/Node.js-Express-3fb950)
+Red Resume is a desktop-first React app with a local Node.js server. It turns a résumé and a profile into a job-specific résumé, shows which requested skills appear in the final document, and exports PDF and JSON.
 
-A professional desktop-first React application with a dark theme that helps you create ATS-optimized resumes tailored to specific job descriptions. This is a **local desktop UI** that uses HTTP to communicate with a Node.js backend - everything runs on your machine, ensuring complete privacy.
+This is a reconstruction of the surviving February project. See [the reconstruction record](RECONSTRUCTION.md) for the origin of the code and commit dates.
 
-## 🎨 Features
+## Run locally
 
-- **Professional Dark UI** - GitHub-inspired dark theme with smooth transitions
-- **Step-by-Step Workflow** - Intuitive 5-step process to generate tailored resumes
-- **ATS Optimization** - Analyze and optimize resumes for Applicant Tracking Systems
-- **Privacy First** - All processing happens locally on your machine
-- **AI-Powered** - Optional AI summary rewriting (when configured)
-- **File Management** - Easy upload, generation, and download of resume files
+Use Node.js 22.14 or newer and npm. From the repository root, run these commands once to install dependencies and build the interface.
 
-## 🚀 Quick Start
-
-```bash
-# Clone the repository
-git clone https://github.com/Goutamdhanani/red_resume.git
-cd red_resume
-
-# Install all dependencies
+```sh
 npm run setup
-
-# Start both frontend and backend
-npm run dev
+npm run build
+npm start
 ```
 
-The application will start:
-- **Frontend UI:** http://localhost:5173
-- **Backend Server:** http://localhost:3333
+Open [Red Resume](http://127.0.0.1:3333). Stop it with Ctrl+C. To run again after installation, use `npm start`. Rebuild after changing the interface.
 
-## 📁 Project Structure
+For development, `npm run dev` starts both processes on Windows, macOS and Linux. Open the Vite URL printed in the terminal. Vite uses port 5173 or the next available port. Set `PORT` to change the API port. For separate terminals, use `npm run server` and `npm run ui` with the same `PORT`.
 
-```
-red_resume/
-├─ desktop-ui/              ← React + Vite Frontend
-│  ├─ src/
-│  │  ├─ components/
-│  │  │  ├─ FileUpload.jsx      # Step 1: Upload resume files
-│  │  │  ├─ JobForm.jsx          # Step 2: Add job description
-│  │  │  ├─ ResumeGenerator.jsx  # Step 3: Generate resume
-│  │  │  ├─ ATSScore.jsx         # Step 4: ATS analysis
-│  │  │  └─ Layout.jsx           # App layout wrapper
-│  │  ├─ services/
-│  │  │  └─ api.js               # API communication layer
-│  │  ├─ App.jsx                 # Main app with workflow
-│  │  ├─ index.css               # Dark theme styles
-│  │  └─ main.jsx                # React entry point
-│  ├─ package.json
-│  └─ vite.config.js
-│
-├─ local-server/            ← Node.js Express Backend
-│  ├─ server.js              # Main server with all routes
-│  └─ package.json
-│
-├─ scripts/                 ← Processing Scripts
-│  ├─ jd_features.js         # Extract features from job description
-│  ├─ resume_merge.js        # Merge resume base and profile
-│  ├─ ats_surface.js         # Optimize for ATS
-│  ├─ summary_rewrite.js     # AI summary rewriting
-│  └─ ats_score.js           # Calculate ATS score
-│
-├─ resumes/                 ← Resume Files
-│  ├─ resume_base.json       # Base resume information
-│  ├─ resume_profile.json    # Profile and achievements
-│  └─ compiled/              # Generated resumes
-│
-├─ jobs/                    ← Job Descriptions
-│  └─ {job_id}/
-│     ├─ jd_raw.txt          # Original job description
-│     └─ jd_features.json    # Extracted features
-│
-└─ package.json             ← Root workspace
-```
+## Compile a résumé
 
-## 🎯 UI Workflow
+1. Choose **Restored** if a previous workspace was imported, **Sample** to try the included [base](resumes/resume_base.json) and [profile](resumes/resume_profile.json), or **Upload files** to load your own JSON pair. Check the preview.
+2. Choose **Add job description**. Enter an ID and paste the posting, or select **Use example**. Reuse an ID for the same posting. Give an edited posting a new ID.
+3. Review the core and preferred skills. Edit the summary and verify the preview before selecting **Generate resume**.
+4. Inspect the match and expand **Where skills appear**. Add a missing skill only if you have evidence for it.
+5. Download the searchable PDF or structured JSON. **Saved jobs** lists past descriptions and the most recent export for each. Selecting a job uses the currently selected files. **Last export** opens its saved snapshot.
 
-### Step 1: Upload Resume Files
-- Upload your resume base JSON (contact info, skills, experience)
-- Upload your resume profile JSON (summary, achievements, projects)
-- Files are validated and copied to the project
+## Input files
 
-### Step 2: Add Job Description
-- Enter a unique Job ID (e.g., "job_001")
-- Paste the job description text
-- System extracts skills and requirements automatically
+The base supplies a name, contact details, skills, experience and education. The profile supplies a summary, achievements, certifications, projects or skills. Both must be JSON objects. The browser limits uploads to 2 MB per file. Use the example files as templates and replace their contents with your own facts.
 
-### Step 3: Generate Tailored Resume
-- Select the Job ID
-- Optional: Enable AI summary rewriting
-- System generates an optimized resume for the specific job
+The importer also reads editor exports with `basics` and `sections`, grouped skill keywords and nested profile weights such as `{"skills":{"cloud":{"azure":0.7}}}`. Hidden sections and hidden entries are omitted. The profile's project dictionary is private inventory. Select publishable projects in the base. Exported JSON contains printable fields and can be used as a new base. It omits editor styling, images and private metadata.
 
-### Step 4: ATS Score Analysis
-- View your ATS compatibility score (0-100)
-- See matched keywords (skills you have that match the job)
-- Identify missing keywords (skills you should consider adding)
+## How matching works
 
-### Step 5: Download Resume
-- Open the JSON resume in your editor
-- Open the PDF resume in your viewer (when PDF generation is configured)
+The local [vocabulary](local-server/lib/skills.js) groups common terms and alternative spellings. The extractor treats recognizable skills as core unless marked preferred or optional. Required mentions take priority. The compiler moves relevant skills forward and can include matching skills with positive weights from your profile. Requirements alone never add a skill to the résumé.
 
-## 🎨 Design System
+The percentage is the rounded fraction of distinct detected terms that appear in visible résumé text. Each term counts once. With no recognized skills, the percentage is unavailable. Matching is a heuristic. It can misinterpret context, miss unlisted terms or classify a preference incorrectly. It cannot predict an employer's decision.
 
-### Color Palette
-```css
---bg-primary: #0d1117      /* Main background */
---bg-surface: #161b22      /* Cards and elevated surfaces */
---border-color: #30363d    /* Borders */
---accent-primary: #58a6ff  /* Primary actions */
---color-success: #3fb950   /* Success states */
---color-warning: #d29922   /* Warnings */
---color-danger: #f85149    /* Errors */
---text-primary: #c9d1d9    /* High contrast text */
---text-secondary: #8b949e  /* Muted text */
+## Private files and recovery
+
+The server listens on the local loopback interface. Use it on a trusted computer. By default, `.resume-data/` contains ordinary, unencrypted files excluded from Git. Set `RESUME_DATA_DIR` to choose another private directory outside the web root. Back up this directory separately from the source code.
+
+| Path inside the data directory | Contents |
+| --- | --- |
+| `restored.json` | Imported base and profile |
+| `current.json` | Most recently uploaded pair |
+| `archive/` | Original prototype inputs, saved job files and compiled résumés |
+| `jobs/` | Cleaned descriptions and extracted features |
+| `runs/` | Résumé and match snapshots indexed by run ID |
+| `latest/` | Most recent run ID for each job |
+| `compiled/` | Per-job command-line output |
+
+To import an old prototype **once** into a fresh data folder, use `npm run import -- "path/to/prototype"`. It expects `resumes/base/resume_base.json` and `profiles/resume_profile.json`. It also copies recognized files in `resumes/compiled/` and `jobs/<id>/`. It leaves the originals untouched and refuses to replace an existing archive. The archived score files are historical records. Regenerating uses the new scoring logic.
+
+## Optional local summary drafts
+
+Manual editing works without AI. To enable drafting, run Ollama locally with an installed text model. Set `RESUME_MODEL` to its model name before starting the server. Choose **Draft with local AI** to send the current source summary and matched terms to the local model on port 11434. Check every line. **Restore original** undoes an unwanted draft. Contact fields, the full profile and the posting are excluded from the request. Any information typed in the summary itself is included.
+
+## Local API
+
+The UI calls these routes under `/api`. The server also supports the unprefixed routes. POST bodies use JSON. Downloads require a job ID. Include the run ID to request a specific snapshot.
+
+| Method and path | Request or result |
+| --- | --- |
+| GET `/health` | Local server status |
+| GET `/state` | Available source keys, jobs and model setting |
+| POST `/resume/load` | Send `base`, `profile` and optional `names`, or choose `source` from `current`, `restored`, `sample` |
+| POST `/job/create` | Send `job_id` and `jd_text` |
+| GET `/job?job_id=...` | Saved posting and features |
+| POST `/resume/preview` | Send `job_id`, `source` and `source_id` from loading |
+| POST `/resume/suggest` | Same fields as preview, returns a draft |
+| POST `/resume/generate` | Same fields plus an optional reviewed `summary` |
+| POST `/ats/score` | Send `job_id` and optional `run_id` |
+| GET `/resume/result?job_id=...&run_id=...` | Saved résumé and score |
+| GET `/resume/open?job_id=...&run_id=...&type=pdf` | Download `pdf` or `json` |
+
+## Command line
+
+Use a job saved in the app, or put a posting in `jobs/<id>/jd_raw.txt` and use a lowercase ID. The scripts select uploaded files first and imported files second. To use the bundled example, explicitly set `RESUME_SOURCE=sample`. For example, after saving the example job in the UI, run these commands in PowerShell.
+
+```powershell
+$env:RESUME_SOURCE = "sample"
+node scripts/jd_features.js cedar-developer
+node scripts/resume_merge.js cedar-developer
+node scripts/ats_surface.js cedar-developer
+node scripts/ats_score.js cedar-developer
 ```
 
-### Typography
-- **Headings:** Inter (600-700 weight)
-- **Body:** Inter (400-500 weight)
-- **Code:** JetBrains Mono
+The surface step also creates a saved result. With a local model configured, `node scripts/summary_rewrite.js cedar-developer` saves a separate suggestion for review.
 
-## 🔌 API Endpoints
+## Verification
 
-The local server exposes these endpoints:
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/resume/load` | Load resume base and profile files |
-| POST | `/job/create` | Create new job and extract features |
-| POST | `/resume/generate` | Generate tailored resume for job |
-| POST | `/ats/score` | Calculate ATS compatibility score |
-| GET | `/resume/open?type=json\|pdf` | Open generated resume file |
-| GET | `/health` | Health check endpoint |
-
-## 📦 Dependencies
-
-### Frontend (desktop-ui)
-- **react** ^18.2.0 - UI library
-- **react-dom** ^18.2.0 - React DOM renderer
-- **lucide-react** ^0.300.0 - Icon library
-- **vite** ^5.0.0 - Build tool
-
-### Backend (local-server)
-- **express** ^4.18.2 - Web server framework
-- **cors** ^2.8.5 - CORS middleware
-
-## 🛠️ Development
-
-### Running Components Separately
-
-```bash
-# Run backend only
-npm run server
-
-# Run frontend only (in another terminal)
-npm run ui
-```
-
-### Frontend Development
-```bash
-cd desktop-ui
-npm run dev      # Start dev server
-npm run build    # Build for production
-npm run preview  # Preview production build
-```
-
-### Backend Development
-```bash
-cd local-server
-npm start        # Start server
-```
-
-## 📝 Sample Data
-
-The repository includes sample resume files in `/resumes/`:
-- `resume_base.json` - Example base resume
-- `resume_profile.json` - Example profile data
-
-Use these for testing or as templates for your own resume files.
-
-## 🔒 Privacy & Security
-
-- **100% Local** - All data stays on your machine
-- **No Cloud Uploads** - Files are processed locally
-- **Optional AI** - AI features only run when explicitly enabled
-- **No Tracking** - No analytics or external requests
-
-## 🐛 Troubleshooting
-
-### Port Already in Use
-If port 3333 or 5173 is already in use:
-```bash
-# Change server port in local-server/server.js
-const PORT = 3334; // Change to available port
-
-# Change UI port in desktop-ui/vite.config.js
-server: { port: 5174 }
-```
-
-### CORS Issues
-Make sure the backend is running before starting the frontend.
-
-### File Not Found
-Ensure you're using absolute file paths when uploading resume files.
-
-## 🤝 Contributing
-
-This is a desktop application designed for local use. Feel free to fork and customize for your needs.
-
-## 📄 License
-
-MIT License - feel free to use and modify as needed.
-
----
-
-**Made with ❤️ for job seekers**
-
-The hope is red.
+Run `npm test` for extraction, matching, file handling, API and PDF tests. Tests create temporary synthetic workspaces. Run `npm run build` to verify the production bundle. A browser smoke test can use the sample pair and the example posting. Confirm that Docker appears under missing skills and stays out of the exported résumé.
